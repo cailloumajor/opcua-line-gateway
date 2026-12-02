@@ -171,8 +171,8 @@ PARTITION BY toISOYear(saved_at)
 -- ever write to this table; with a single line it is constant and free.
 --
 -- No TTL, deliberately: a TTL would silently delete regulatory records. At the
--- estimated rate (26.5 s takt, 14 machines ≈ 16 M rows/year) retention is a
--- storage question, not a performance one — revisit if that changes.
+-- estimated rate retention is a storage question, not a performance one — revisit
+-- if that changes.
 ORDER BY (line_id, part_id, saved_at)
 COMMENT 'General part sheet — one row per Save request, full history kept';
 
