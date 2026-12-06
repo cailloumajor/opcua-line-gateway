@@ -31,7 +31,11 @@ profile = "deb"
 [package.metadata.deb.variants.release]
 name = "opcua-line-gateway"
 merge-assets.append = [
-  ["target/debian/async-opcua-sources.md", "usr/share/doc/opcua-line-gateway/async-opcua-sources.md", "644"],
+  [
+    "target/debian/async-opcua-sources.md",
+    "usr/share/doc/opcua-line-gateway/async-opcua-sources.md",
+    "644"
+  ],
 ]
 
 [dependencies]
@@ -81,7 +85,7 @@ tokio-stream = { version = "0.1.18", features = ["net"] }
 members = ["crates/*"]
 
 [workspace.package]
-version = "1.1.1"
+version = "1.2.1"  # x-release-please-version
 edition = "2024"
 publish = false
 
