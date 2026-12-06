@@ -1,7 +1,7 @@
 //! Integration tests of the gateway, with OPC-UA servers exposing machines according
 //! to the traceability information model (see `docs/information-model.md`).
 
-use std::time::Duration;
+use std::time::{Duration, SystemTime};
 
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
@@ -239,7 +239,10 @@ async fn create_part_id() {
     let mailbox = server.mailbox("TraceabilityMailboxOP10");
 
     let fake_time = "3044-11-12 00:00:00Z".parse::<Timestamp>().unwrap();
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen_at(fake_time), TimeZone::UTC);
+    let fake_system_time =
+        SystemTime::try_from(fake_time).expect("fake time should be in supported range");
+    let time_provider =
+        TimeProvider::new(SimpleClock::new_frozen_at(fake_system_time), TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
