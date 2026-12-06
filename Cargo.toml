@@ -28,6 +28,12 @@ profile = "deb"
 
 [package.metadata.deb.systemd-units]
 
+[package.metadata.deb.variants.release]
+name = "opcua-line-gateway"
+merge-assets.append = [
+  ["target/debian/async-opcua-sources.md", "usr/share/doc/opcua-line-gateway/async-opcua-sources.md", "644"],
+]
+
 [dependencies]
 anyhow.workspace = true
 async-opcua = { workspace = true, features = ["client"] }
