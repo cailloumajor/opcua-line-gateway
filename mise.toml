@@ -3,6 +3,7 @@
 "aqua:quarylabs/sqruff" = "latest"
 "aqua:taiki-e/cargo-llvm-cov" = "latest"
 betterleaks = "latest"
+cargo-deny = "latest"
 clickhouse = "26.10"
 cocogitto = "latest"
 editorconfig-checker = "latest"

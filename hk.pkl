@@ -15,6 +15,11 @@ steps {
     check =
       "cargo doc --manifest-path {{workspace_indicator}} --no-deps --document-private-items --quiet"
   }
+  ["cargo-deny"] = (Builtins.cargo_deny) {
+    check = (Builtins.cargo_deny.check) {
+      command = "cargo-deny --log-level error --locked --workspace check"
+    }
+  }
   ["cargo-fmt"] = Builtins.cargo_fmt
   ["config-schema"] {
     check_diff = "mise run config-schema --diff"

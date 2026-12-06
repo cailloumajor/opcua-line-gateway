@@ -1,12 +1,30 @@
 #!/usr/bin/env bash
-set -e
+set -eo pipefail
 
 #MISE description="Build the Debian package for release"
 #MISE tools."cargo:cargo-deb"="latest"
 
-out=$(cargo deb --verbose)
+notice=target/debian/async-opcua-sources.md
+mkdir -p "$(dirname "$notice")"
+cargo metadata --locked --format-version 1 | jq -er '[.packages[]
+    | select(.name == "async-opcua" or (.name | startswith("async-opcua-")))]
+    | sort_by(.name, .version)
+    | if length == 0 then error("No Async OPC UA crates found")
+    elif any(.source != "registry+https://github.com/rust-lang/crates.io-index")
+    then error("Async OPC UA source notice requires crates.io packages")
+    else
+        "## Async OPC UA source code",
+        "",
+        "The corresponding source archives are available under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).",
+        "",
+        (.[] | "- [\(.name) \(.version)](https://static.crates.io/crates/\(.name)/\(.name)-\(.version).crate)")
+    end
+' >"$notice"
+
+out=$(cargo deb --verbose --variant release -- --locked)
 
 if [ -f "$GITHUB_OUTPUT" ]; then
     echo "path=${out}" >>"$GITHUB_OUTPUT"
+    echo "source_notice=${notice}" >>"$GITHUB_OUTPUT"
     echo "Written built package path to $GITHUB_OUTPUT" >&2
 fi

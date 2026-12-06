@@ -33,6 +33,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           tag: ${{ github.ref_name }}
+          source_notice: ${{ steps.build_deb_pkg.outputs.source_notice }}
         run: |
+          notes="$(mktemp)"
+          gh release view "$tag" --json body --jq .body > "$notes"
+          printf '\n\n' >> "$notes"
+          cat "$source_notice" >> "$notes"
           gh release upload "$tag" "${{ steps.build_deb_pkg.outputs.path }}"
-          gh release edit "$tag" --draft=false
+          gh release edit "$tag" --notes-file "$notes" --draft=false

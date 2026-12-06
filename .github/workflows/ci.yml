@@ -49,6 +49,7 @@ jobs:
     name: Tests and code quality
     permissions:
       contents: read
+      security-events: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: pre_job
@@ -62,6 +63,7 @@ jobs:
       - name: Ensure Rust toolchain and components are installed
         run: mise install --force rust
       - name: Run CI task
+        id: ci-task
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HK_FAIL_FAST: true
@@ -74,6 +76,29 @@ jobs:
           name: lint-task-results
           path: ${{ runner.temp }}/hk/output.log
           archive: false
+      - name: Generate cargo-deny SARIF
+        id: cargo-deny-sarif
+        if: ${{ !cancelled() && (steps.ci-task.outcome == 'success' || steps.ci-task.outcome == 'failure') }}
+        run: |
+          report="$RUNNER_TEMP/cargo-deny.sarif"
+          # hk enforces the dependency policy. This step publishes its findings.
+          mise exec -- cargo deny --locked --format sarif check > "$report" || {
+            status=$?
+            if [ ! -s "$report" ]; then
+              exit "$status"
+            fi
+          }
+          if [ ! -s "$report" ]; then
+            echo "::error::cargo-deny produced no SARIF report"
+            exit 1
+          fi
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+      - name: Upload cargo-deny SARIF to code scanning
+        if: ${{ !cancelled() && steps.cargo-deny-sarif.outputs.report != '' }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: ${{ steps.cargo-deny-sarif.outputs.report }}
+          category: cargo-deny
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
