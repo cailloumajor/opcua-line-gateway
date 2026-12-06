@@ -42,6 +42,7 @@
       "matchPackageNames": ["clickhouse/clickhouse-server"],
       "allowedVersions": "/^\\d+\\.\\d+$/",
       "minimumReleaseAge": null,
+      "commitMessageTopic": "ClickHouse",
       "groupName": "ClickHouse"
     },
     {
