@@ -41,9 +41,10 @@
       "semanticCommitType": "fix"
     },
     {
-      "matchDepTypes": ["dependencies", "workspace.dependencies"],
+      "description": "Disable patch update PRs for Cargo dependencies (in favor of lock file maintenance)",
+      "matchManagers": ["cargo"],
       "matchUpdateTypes": ["patch"],
-      "automerge": true
+      "enabled": false
     },
     {
       "matchDepTypes": ["dev-dependencies"],
