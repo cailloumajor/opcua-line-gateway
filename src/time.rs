@@ -1,5 +1,5 @@
 use jiff::tz::TimeZone;
-use jiff::{Timestamp, Zoned};
+use jiff::{Timestamp, ZonedDateTime};
 use tick::SimpleClock;
 
 /// Represents a time provider to be used in this project.
@@ -29,8 +29,8 @@ impl TimeProvider {
     }
 
     /// Returns the time zone aware current time.
-    pub(crate) fn now_zoned(&self) -> Zoned {
-        self.now().to_zoned(self.tz.clone())
+    pub(crate) fn now_zoned(&self) -> ZonedDateTime {
+        self.now().to_zoned_datetime(self.tz.clone())
     }
 }
 
