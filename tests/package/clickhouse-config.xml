@@ -1,0 +1,4 @@
+<clickhouse>
+    <!-- Keep the server in the test container's namespaces for Podman health checks. -->
+    <filesystem_isolation>disabled</filesystem_isolation>
+</clickhouse>

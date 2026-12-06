@@ -16,6 +16,7 @@ services:
       interval: 2s
       retries: 30
     volumes:
+      - ./clickhouse-config.xml:/etc/clickhouse-server/config.d/package-tests.xml:ro
       - ../../clickhouse/tables:/tables:ro
       - ./clickhouse-init.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
 
