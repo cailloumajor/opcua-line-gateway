@@ -2,7 +2,7 @@ name: opcua-line-gateway-pkg-tests
 
 services:
   clickhouse:
-    image: clickhouse/clickhouse-server:26.10
+    image: clickhouse/clickhouse-server:26.11
     environment:
       CLICKHOUSE_PASSWORD: pkgtest # betterleaks:allow
       # Allow the default user to create the roles defined in the schema.

@@ -4,7 +4,7 @@
 "aqua:taiki-e/cargo-llvm-cov" = "latest"
 betterleaks = "latest"
 cargo-deny = "latest"
-clickhouse = "26.10"
+clickhouse = "26.11"
 cocogitto = "latest"
 editorconfig-checker = "latest"
 "github:JFRyy/systemd-lsp" = "latest"
