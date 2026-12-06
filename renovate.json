@@ -41,6 +41,7 @@
       "matchManagers": ["custom.regex", "docker-compose"],
       "matchPackageNames": ["clickhouse/clickhouse-server"],
       "allowedVersions": "/^\\d+\\.\\d+$/",
+      "minimumReleaseAge": null,
       "groupName": "ClickHouse"
     },
     {
