@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.1](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.0...v1.2.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** update dependency rust to v1.100.1 ([089bd0f](https://github.com/cailloumajor/opcua-line-gateway/commit/089bd0f52a28f96a95b9295f3ff9ecd7776ceca0))
+* **deps:** update rust crate jiff to v1 ([891e99d](https://github.com/cailloumajor/opcua-line-gateway/commit/891e99d3977ff9f93b5aa7abdbd027d05a4e664a))
+* **deps:** update rust crate tick to 0.10.0 ([df1ef50](https://github.com/cailloumajor/opcua-line-gateway/commit/df1ef50b7195baf54410c0c2908e3882d857a6bb))
+* jiff v1 breaking changes ([0e51e4b](https://github.com/cailloumajor/opcua-line-gateway/commit/0e51e4bc77efd71199da696ae9ad451836061ff5))
+
 ## [1.2.0](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.1.1...v1.2.0) (2026-11-24)
 
 
