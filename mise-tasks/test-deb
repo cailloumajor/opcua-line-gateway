@@ -19,7 +19,15 @@ function teardown {
 trap teardown EXIT
 
 # Match the 60-second retry window for the Compose health checks.
-$pc up --build --wait --wait-timeout 60
+$pc up --build --wait --wait-timeout 60 || {
+    status=$?
+    if clickhouse_container=$($pc ps --all --quiet clickhouse) && [[ -n "$clickhouse_container" ]]; then
+        podman inspect --format '{{json .State.Health}}' "$clickhouse_container" || true
+        podman cp "$clickhouse_container:/var/log/clickhouse-server/clickhouse-server.err.log" - |
+            tar --extract --to-stdout --file=- | tail -n 80 || true
+    fi
+    exit "$status"
+}
 
 # Run tests with bats.
 $pc exec debian /opt/bats/bin/bats --abort /tests
