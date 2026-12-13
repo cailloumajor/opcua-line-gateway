@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.1...v1.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** use default features of rustls ([543b0dd](https://github.com/cailloumajor/opcua-line-gateway/commit/543b0dd31d9a5ce8e8ad08605be62494b1d75584))
+
 ## [1.2.1](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.0...v1.2.1) (2026-12-06)
 
 
