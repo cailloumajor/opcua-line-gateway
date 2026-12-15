@@ -586,6 +586,28 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
+name = "derive_more"
+version = "2.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d751e9e49156b02b44f9c1815bcb94b984cdcc4396ecc32521c739452808b134"
+dependencies = [
+ "derive_more-impl",
+]
+
+[[package]]
+name = "derive_more-impl"
+version = "2.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "799a97264921d8623a957f6c3b9011f3b5492f557bbb7a5a19b7fa6d06ba8dcb"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "rustc_version",
+ "syn 2.0.119",
+ "unicode-xid",
+]
+
+[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1562,13 +1584,14 @@ checksum = "3637c05577168127568a64e9dc5a6887da720efef07b3d9472d45f63ab191166"
 
 [[package]]
 name = "performables"
-version = "0.5.0"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a42eeacbfc4bf19d4d9e3e9e1a817f66ba1322e17bea38c169d73d0d14db19dc"
+checksum = "0c6703036f8075694c546f3a79c98590c767b7c5d2e71d4ad69a8727a49fdb00"
 dependencies = [
+ "derive_more",
  "libc",
  "thread_aware_core",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -2380,18 +2403,18 @@ dependencies = [
 
 [[package]]
 name = "thread_aware"
-version = "0.12.3"
+version = "0.12.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24dd7dfd113bb3ee6d0c17d56e9bacaca50f2460f9813feb8d69b51260b84985"
+checksum = "d306c299637987fd14e402c9c92c5b34f2aec037defd79ad70fc2eb09d72a00d"
 dependencies = [
  "thread_aware_core",
 ]
 
 [[package]]
 name = "thread_aware_core"
-version = "0.1.4"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69c66cea75b3da4309161fab0ff8924c981d12fc6ef378fb1178e67df4a12ca6"
+checksum = "945ca176c9baaf94a66c9fac0e8178e05657edd1881117f4575b55461499261b"
 
 [[package]]
 name = "thread_local"
@@ -2404,9 +2427,9 @@ dependencies = [
 
 [[package]]
 name = "tick"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25234d7f32fa76908a120b09710ebbdb376d20b60faead98ebc2480387066c53"
+checksum = "0b2d5360816b4842558e66d928a8802933209a2204400a4321aae7576a42114b"
 dependencies = [
  "performables",
  "pin-project-lite",
@@ -2693,6 +2716,12 @@ name = "unicode-segmentation"
 version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
+
+[[package]]
+name = "unicode-xid"
+version = "0.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
 
 [[package]]
 name = "unsafe-libyaml"
