@@ -236,37 +236,37 @@ backend = "cargo:cargo-deb"
 specifiers = ["latest"]
 
 [[tools.clickhouse]]
-version = "26.11.18.10-stable"
+version = "26.11.19.9-stable"
 backend = "vfox:jdx/vfox-clickhouse"
 specifiers = ["26.11"]
 
 [tools.clickhouse."platforms.linux-arm64"]
-checksum = "sha256:73f81569817129b41df52f8449a25c05094d5d288047a885848ffd3ebf4ea7c9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-common-static-26.11.18.10-amd64.tgz"
+checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-arm64-musl"]
-checksum = "sha256:73f81569817129b41df52f8449a25c05094d5d288047a885848ffd3ebf4ea7c9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-common-static-26.11.18.10-amd64.tgz"
+checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64"]
-checksum = "sha256:73f81569817129b41df52f8449a25c05094d5d288047a885848ffd3ebf4ea7c9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-common-static-26.11.18.10-amd64.tgz"
+checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64-musl"]
-checksum = "sha256:73f81569817129b41df52f8449a25c05094d5d288047a885848ffd3ebf4ea7c9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-common-static-26.11.18.10-amd64.tgz"
+checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
 
 [tools.clickhouse."platforms.macos-arm64"]
-checksum = "sha256:a0197adb264a011be1e790acbc616d890914473996f2543091b934228f1547a9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-macos"
+checksum = "sha256:eb240dcd2c2b9ba779378734c951d47b8a34fc249cdc9bbc6248d19802060865"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.macos-x64"]
-checksum = "sha256:a0197adb264a011be1e790acbc616d890914473996f2543091b934228f1547a9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-macos"
+checksum = "sha256:eb240dcd2c2b9ba779378734c951d47b8a34fc249cdc9bbc6248d19802060865"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.windows-x64"]
-checksum = "sha256:73f81569817129b41df52f8449a25c05094d5d288047a885848ffd3ebf4ea7c9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.18.10-stable/clickhouse-common-static-26.11.18.10-amd64.tgz"
+checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
 
 [[tools.cocogitto]]
 version = "7.0.0"
@@ -578,49 +578,49 @@ signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
 [[tools.jactionlint]]
-version = "2.7.1"
+version = "2.7.2"
 backend = "packslip:github.com/jdx/jactionlint"
 specifiers = ["latest"]
 
 [tools.jactionlint."platforms.linux-arm64"]
-checksum = "sha256:a299fff0ccb1aafe4b34ad28912ba0325a45f712ead9cff7ed1a833f3ba78f74"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_arm64.tar.gz"
+checksum = "sha256:f12a21e1cee09c399eb74be4f949c046efe8a4662af872e2ef95e432611eaf0f"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.linux-arm64-musl"]
-checksum = "sha256:a299fff0ccb1aafe4b34ad28912ba0325a45f712ead9cff7ed1a833f3ba78f74"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_arm64.tar.gz"
+checksum = "sha256:f12a21e1cee09c399eb74be4f949c046efe8a4662af872e2ef95e432611eaf0f"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.linux-x64"]
-checksum = "sha256:4aea8bb6a67b0a08820d6990a9abcede410ceff0b357d51ae6c854840a53fdbb"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_amd64.tar.gz"
+checksum = "sha256:6b5a37621126f35ff232f1f05fe1967e737e54365f1e76dd57a6016df1dd55fa"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.linux-x64-musl"]
-checksum = "sha256:4aea8bb6a67b0a08820d6990a9abcede410ceff0b357d51ae6c854840a53fdbb"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_amd64.tar.gz"
+checksum = "sha256:6b5a37621126f35ff232f1f05fe1967e737e54365f1e76dd57a6016df1dd55fa"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.macos-arm64"]
-checksum = "sha256:963e891df3b04f4144ce1add18fcb3e7d54d2b56c9d8f2f4546eaadd29960bd7"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_darwin_arm64.tar.gz"
+checksum = "sha256:f7bc3de68558806d455a986b453a5c8a00181320199aff81e1888b2baddb6f08"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.macos-x64"]
-checksum = "sha256:4da430868f461f8bff338bf2abadbbae1b7efe2b69113df2cd8f2c01c3fbcdd8"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_darwin_amd64.tar.gz"
+checksum = "sha256:2e9052986882cdb738c82835ad55ae1f960099efc8c455d8bb659e6a53565742"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_darwin_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
 [tools.jactionlint."platforms.windows-x64"]
-checksum = "sha256:acf967bc9d07d2094ceb5b7a66f437cc5621dd9d58e3f3b63834e682ef72c21d"
-url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_windows_amd64.zip"
+checksum = "sha256:157653fd89b3e00dd147bfe5bd668d9f9adf77106a71b66df41cddcbb10a13ec"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.2/jactionlint_2.7.2_windows_amd64.zip"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
@@ -713,6 +713,7 @@ specifiers = ["latest"]
 version = "0.33.1"
 backend = "aqua:apple/pkl"
 specifiers = ["latest"]
+unsupported_platforms = ["macos-x64"]
 
 [tools.pkl."platforms.linux-arm64"]
 checksum = "sha256:4a752096dab13d7432e1f0a4f1219833df95e1e36ce0b8d424b0edb2cd5436f9"
