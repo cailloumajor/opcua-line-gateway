@@ -3,51 +3,51 @@
 lockfile_version = 3
 
 [[tools."aqua:nextest-rs/nextest/cargo-nextest"]]
-version = "0.9.152"
+version = "0.9.154"
 backend = "aqua:nextest-rs/nextest/cargo-nextest"
 specifiers = ["latest"]
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-arm64"]
-checksum = "sha256:ca1f81a5b86533eb45ab97e0064aa88e925e53aab9a698ca6331a7cad1f85f07"
+checksum = "sha256:991bd6d0abb41769429936b95e3ae3f925e61a6098cc205d73aca3b1bffabe80"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745394722"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882035440"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-arm64-musl"]
-checksum = "sha256:ca1f81a5b86533eb45ab97e0064aa88e925e53aab9a698ca6331a7cad1f85f07"
+checksum = "sha256:991bd6d0abb41769429936b95e3ae3f925e61a6098cc205d73aca3b1bffabe80"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745394722"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882035440"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-x64"]
-checksum = "sha256:d039b43c3e0958441b6ad0a39c8884d018b3d2e8fb9928f209074b1100b5e17a"
+checksum = "sha256:4168dffaa1d41dd9490c7027e4f59fe654d0a139cebcc96bf418d42c7c4b0e31"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745393873"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882036753"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-x64-musl"]
-checksum = "sha256:521c5f790ed07ee69d0a88403d9d86a8c8ab27977f12fc73f22aa4e7e14a0f71"
+checksum = "sha256:20e8811cceb5e48aadaec635b5f8429933d358ab701891f2eebb31a8e1c080a1"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745393828"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882035316"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.macos-arm64"]
-checksum = "sha256:2fadf57df4243e691f088ee3bff4f4ab9af16da0c95a1db84b5cb1685e098a76"
+checksum = "sha256:0418664e66de28e13d9e2cf8c3e0db947b2f59c6d5133c593538aef4e23f4ca8"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745423352"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882059335"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.macos-x64"]
-checksum = "sha256:2fadf57df4243e691f088ee3bff4f4ab9af16da0c95a1db84b5cb1685e098a76"
+checksum = "sha256:0418664e66de28e13d9e2cf8c3e0db947b2f59c6d5133c593538aef4e23f4ca8"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745423352"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882059335"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.windows-x64"]
-checksum = "sha256:0384fc89a5a547d4fd5e183fcc101d31dba2837feafd8e64d5ea003a0ddb1941"
+checksum = "sha256:f87b8ed439cdcee1a9d623a9535babf964ab02854904c8a25380d8bded267b40"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/745407479"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882050556"
 
 [[tools."aqua:quarylabs/sqruff"]]
 version = "0.44.0"
@@ -236,37 +236,37 @@ backend = "cargo:cargo-deb"
 specifiers = ["latest"]
 
 [[tools.clickhouse]]
-version = "26.11.19.9-stable"
+version = "26.11.20.21-stable"
 backend = "vfox:jdx/vfox-clickhouse"
 specifiers = ["26.11"]
 
 [tools.clickhouse."platforms.linux-arm64"]
-checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
+checksum = "sha256:24140ab865392b532491fd8e7e69af060010b7c9a23b32894f300f650f65dec9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-common-static-26.11.20.21-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-arm64-musl"]
-checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
+checksum = "sha256:24140ab865392b532491fd8e7e69af060010b7c9a23b32894f300f650f65dec9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-common-static-26.11.20.21-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64"]
-checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
+checksum = "sha256:24140ab865392b532491fd8e7e69af060010b7c9a23b32894f300f650f65dec9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-common-static-26.11.20.21-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64-musl"]
-checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
+checksum = "sha256:24140ab865392b532491fd8e7e69af060010b7c9a23b32894f300f650f65dec9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-common-static-26.11.20.21-amd64.tgz"
 
 [tools.clickhouse."platforms.macos-arm64"]
-checksum = "sha256:eb240dcd2c2b9ba779378734c951d47b8a34fc249cdc9bbc6248d19802060865"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-macos"
+checksum = "sha256:75d600fcf0f6015d4a4a842255238a1b3d968ba5a042377075d39301f7a5ab3b"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.macos-x64"]
-checksum = "sha256:eb240dcd2c2b9ba779378734c951d47b8a34fc249cdc9bbc6248d19802060865"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-macos"
+checksum = "sha256:75d600fcf0f6015d4a4a842255238a1b3d968ba5a042377075d39301f7a5ab3b"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.windows-x64"]
-checksum = "sha256:6958dc6750625e786949745dd21abb8744dc59f7f3a08ba364103403a378c6af"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.19.9-stable/clickhouse-common-static-26.11.19.9-amd64.tgz"
+checksum = "sha256:24140ab865392b532491fd8e7e69af060010b7c9a23b32894f300f650f65dec9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.20.21-stable/clickhouse-common-static-26.11.20.21-amd64.tgz"
 
 [[tools.cocogitto]]
 version = "7.0.0"
@@ -699,13 +699,13 @@ url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:bash-language-server"]]
 version = "5.8.1"
-aube = { path = ".mise/locks/npm-bash-language-server/5.8.1", digest = "sha256:79e310623d38b31bd49f48f8b45e9d05a898c64032320bb82499af441dc2b944" }
+aube = { path = ".mise/locks/npm-bash-language-server/5.8.1", digest = "sha256:e188b2d0eccaee4e584b3a73251feb15e6b5781800b1ee9fe1c9b278883a62eb" }
 backend = "npm:bash-language-server"
 specifiers = ["latest"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
-aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:003c783b0c57922caacc12989ba1816524b2e37750ccde295461facc42e8646a" }
+aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:4668794d463742e870107228fb3632e3e0221e9fdf2bc4768cca7553bfd1a7e5" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
 
