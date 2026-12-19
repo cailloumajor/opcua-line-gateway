@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.2...v1.2.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate tick to 0.11.0 ([a020254](https://github.com/cailloumajor/opcua-line-gateway/commit/a020254f1c11bfdaae12481287198024667c37f3))
+
 ## [1.2.2](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.1...v1.2.2) (2026-12-13)
 
 
