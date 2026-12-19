@@ -3,6 +3,9 @@
 Gateway for machines of an industrial production line, using OPC-UA to connect to
 PLCs, with data caching and archiving.
 
+See the [production metrics proposal](docs/production-metrics.md) for the planned
+ClickHouse collection modes and migration steps.
+
 ## How it works
 
 This project provides executable services, intended to run forever. The service
