@@ -8,6 +8,9 @@ on:
   pull_request:
     branches:
       - main
+  # Refresh code scanning for advisories published since the last push.
+  schedule:
+    - cron: "47 5 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -66,7 +69,7 @@ jobs:
         run: mise install --force rust
       - name: Run CI task
         id: ci-task
-        if: needs.pre_job.outputs.should_skip != 'true'
+        if: github.event_name != 'schedule' && needs.pre_job.outputs.should_skip != 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HK_FAIL_FAST: true
@@ -87,18 +90,17 @@ jobs:
         if: ${{ !cancelled() && steps.rust-toolchain.outcome == 'success' }}
         run: |
           report="$RUNNER_TEMP/cargo-deny.sarif"
-          # hk enforces the dependency policy. This step publishes its findings.
-          mise exec -- cargo deny --locked --format sarif check > "$report" || {
-            status=$?
-            if [ ! -s "$report" ]; then
-              exit "$status"
-            fi
-          }
+          # Preserve the report even on failure. Scheduled runs skip hk.
+          status=0
+          mise exec -- cargo deny --locked --workspace --format sarif check > "$report" || status=$?
           if [ ! -s "$report" ]; then
             echo "::error::cargo-deny produced no SARIF report"
             exit 1
           fi
           echo "report=$report" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            exit "$status"
+          fi
       - name: Upload cargo-deny SARIF to code scanning
         if: ${{ !cancelled() && steps.cargo-deny-sarif.outputs.report != '' }}
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
