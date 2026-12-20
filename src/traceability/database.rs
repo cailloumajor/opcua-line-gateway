@@ -438,7 +438,10 @@ mod tests {
             let verifier = WebPkiClientVerifier::builder_with_provider(roots, provider)
                 .build()
                 .expect("building TLS verifier should not fail");
-            let mut cfg = ServerConfig::builder()
+            let provider = Arc::new(aws_lc_rs::default_provider());
+            let mut cfg = ServerConfig::builder_with_provider(provider)
+                .with_safe_default_protocol_versions()
+                .expect("accepting safe default protocol versions should not fail")
                 .with_client_cert_verifier(verifier)
                 .with_single_cert(server_cert, server_key)
                 .expect("building TLS server config should not fail");
