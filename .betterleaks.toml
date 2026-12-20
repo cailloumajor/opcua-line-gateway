@@ -1,19 +1,10 @@
-# Betterleaks configuration, extending the default rules.
+# Throwaway private keys used by the database TLS unit tests.
+prefilter = '''attributes["path"] matches `^src/traceability/testdata/(ca|client|other_client|server)_key\.pem$`'''
+
+# Keep the Debian example free of inline markers and flag other passwords.
+filter = '''
+attributes["path"] == "debian/credentials.toml" && finding["secret"] == "change-me"
+'''
 
 [extend]
 useDefault = true
-
-# Placeholder passwords of the credentials example shipped in the Debian
-# package, where an inline `betterleaks:allow` comment would end up on the
-# target system. Real secrets put in this file are still detected.
-[[allowlists]]
-description = "Placeholder passwords of the Debian package credentials example"
-condition = "AND"
-paths = ['''^debian/credentials\.toml$''']
-regexTarget = "secret"
-regexes = ['''^change-me$''']
-
-# Throwaway private keys of the test PKI used by the database TLS unit tests.
-[[allowlists]]
-description = "Test PKI private keys of the database TLS unit tests"
-paths = ['''^src/traceability/testdata/([^/]+-)?key\.pem$''']
