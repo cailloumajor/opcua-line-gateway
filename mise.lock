@@ -234,6 +234,7 @@ provenance = "cosign"
 version = "0.22.3"
 backend = "aqua:EmbarkStudios/cargo-deny"
 specifiers = ["latest"]
+unsupported_platforms = ["macos-x64"]
 
 [tools.cargo-deny."platforms.linux-arm64"]
 checksum = "sha256:7058ed596d0c395c793f8b9da2a5f9c1701bcf80988bead0e3774b30fc15b68d"
@@ -276,37 +277,37 @@ backend = "cargo:cargo-deb"
 specifiers = ["latest"]
 
 [[tools.clickhouse]]
-version = "26.11.25.11-stable"
+version = "26.11.27.9-stable"
 backend = "vfox:jdx/vfox-clickhouse"
 specifiers = ["26.11"]
 
 [tools.clickhouse."platforms.linux-arm64"]
-checksum = "sha256:a533f9770858b04af284ca9e1fca5f5ab0d9ed99152d489c701ad7ccaf7c390c"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-common-static-26.11.25.11-amd64.tgz"
+checksum = "sha256:e82ab3dbf72f741fb2220f6495de9ebf850108b02ad74a9973f2f71049cf84a9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-common-static-26.11.27.9-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-arm64-musl"]
-checksum = "sha256:a533f9770858b04af284ca9e1fca5f5ab0d9ed99152d489c701ad7ccaf7c390c"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-common-static-26.11.25.11-amd64.tgz"
+checksum = "sha256:e82ab3dbf72f741fb2220f6495de9ebf850108b02ad74a9973f2f71049cf84a9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-common-static-26.11.27.9-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64"]
-checksum = "sha256:a533f9770858b04af284ca9e1fca5f5ab0d9ed99152d489c701ad7ccaf7c390c"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-common-static-26.11.25.11-amd64.tgz"
+checksum = "sha256:e82ab3dbf72f741fb2220f6495de9ebf850108b02ad74a9973f2f71049cf84a9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-common-static-26.11.27.9-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64-musl"]
-checksum = "sha256:a533f9770858b04af284ca9e1fca5f5ab0d9ed99152d489c701ad7ccaf7c390c"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-common-static-26.11.25.11-amd64.tgz"
+checksum = "sha256:e82ab3dbf72f741fb2220f6495de9ebf850108b02ad74a9973f2f71049cf84a9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-common-static-26.11.27.9-amd64.tgz"
 
 [tools.clickhouse."platforms.macos-arm64"]
-checksum = "sha256:15dcc7591de62735dc0c1b9a03d8378948a009dbdf18aa2c78857cbdbc8ad002"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-macos"
+checksum = "sha256:57d53042cee9545979e22e005bec8521961670d191d0b72267ab6e52559ec661"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.macos-x64"]
-checksum = "sha256:15dcc7591de62735dc0c1b9a03d8378948a009dbdf18aa2c78857cbdbc8ad002"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-macos"
+checksum = "sha256:57d53042cee9545979e22e005bec8521961670d191d0b72267ab6e52559ec661"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.windows-x64"]
-checksum = "sha256:a533f9770858b04af284ca9e1fca5f5ab0d9ed99152d489c701ad7ccaf7c390c"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.25.11-stable/clickhouse-common-static-26.11.25.11-amd64.tgz"
+checksum = "sha256:e82ab3dbf72f741fb2220f6495de9ebf850108b02ad74a9973f2f71049cf84a9"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.11.27.9-stable/clickhouse-common-static-26.11.27.9-amd64.tgz"
 
 [[tools.cocogitto]]
 version = "7.0.0"
@@ -794,50 +795,50 @@ url = "https://github.com/apple/pkl/releases/download/0.33.2/pkl-windows-amd64.e
 url_api = "https://api.github.com/repos/apple/pkl/releases/assets/897409433"
 
 [[tools.rumdl]]
-version = "0.4.2"
+version = "0.4.3"
 backend = "aqua:rvben/rumdl"
 specifiers = ["latest"]
 
 [tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:3e5ba8a7dca71787cb3e1154e13957bc115f07e2254c7b1f755ac0bf37216291"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681910"
+checksum = "sha256:e36c7b60619cffade798fffa6deb19178f7e47ea635348edef90c5c1ffa38515"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591471"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-arm64-musl"]
-checksum = "sha256:a38b39d67e650c1e8133df66a0eed2406a7ed441aec0cd12e4e1381ef8b4c810"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681781"
+checksum = "sha256:117b1350cd8ca846ebf93160c88940acbbbc2e6d7d7b4b69d92ef1b275ed468c"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591474"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:7aca5b15811abc34ce1a235d73b0936900a37dd09b639604f874f7d350610a92"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681790"
+checksum = "sha256:324f025216ca806d52e7e72cd82651f6794a4c083d1908cd93457f13fbb8e756"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591463"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-musl"]
-checksum = "sha256:0e095a6c1f26f59fb9afbd5e330ace2fb6a389f8b04faa808d562d02bd95ea35"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681787"
+checksum = "sha256:e414f025a8577a63c4b635ecce610a40a28f3de7dc6a378f6ee08af5ae321431"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591469"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-arm64"]
-checksum = "sha256:955132f6a20e44fcfb1bac4b1ae53996e463b00679ee27fb752f4f70c70531b6"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681794"
+checksum = "sha256:86e9f88c5790d9569b60808532c972774b19a7231435871f63a0bfefc8890fe6"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591473"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-x64"]
-checksum = "sha256:d3791b32dfd07b471e38d2a560a520009e641e074adc84960ae999efba75093d"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681783"
+checksum = "sha256:27a943b7cf315b14e51465149217817dafb3d745b891779bba1ede5317396576"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591466"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.windows-x64"]
-checksum = "sha256:c11b9f638c954cdc8701276519f95d8eee8a753cfb243c824e108e14d3a4915c"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681795"
+checksum = "sha256:065f8f8a1cbe8f08880c621bb4c96944ee393260e808fec836ff0e383b204057"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591465"
 provenance = "github-attestations"
 
 [[tools.rust]]
@@ -1038,49 +1039,49 @@ url = "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0
 url_api = "https://api.github.com/repos/crate-ci/typos/releases/assets/815616739"
 
 [[tools.usage]]
-version = "7.6.1"
+version = "7.7.0"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:e06bc65fb2df18fe2cca37e3d5d572eb4fc233e3f32dbcb9f58e1cdcc9193f03"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:93f0e6ada569430a11e9a5a9be812968dc3ee78f00c41a2d0e8a6ae39a2b82b7"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-arm64-musl"]
-checksum = "sha256:e55955fb820ea2a0b4b41b0364251b1e61ef1363388da82485e77cede9c8d5b9"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:626087d6068df6d86e0d2eb5b29b733cc68d5121c307827ef1bc5dbfd02f6443"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:a2d104b85ae5cfd95b544b301ed37f6e6222fa33327447c333c23af7e3a52f5d"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:0f07db353ff24d79c76826f12ab6e9e46cb87fc38788de7d3f005dd68acfe2af"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl"]
-checksum = "sha256:815761db2bfb98551f3ab9615d91524efa3f2d7b3404717a1f2d82e5f1c0c8f5"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:22c86a27800d94914d018d8262bf31ef5a03bfd8bc23a5f8307d155a1c912de1"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:40e56f0eaccb34d369d45dd576e0c3eccfd1a1f9aae0272403610c530df879a2"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64"]
-checksum = "sha256:40e56f0eaccb34d369d45dd576e0c3eccfd1a1f9aae0272403610c530df879a2"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:b18e2716adeae3a2ce0422fef00b5acc304ef1d963f0239548c83bce55e25147"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64"]
-checksum = "sha256:385c960cb8bdad7d4db4716ffbefb99129e70d376fa54f3ca998794c1d455937"
-url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:025d931cae3f68a4b21327c5c444cf607c355d74fac6d66ce66f9085dd59ceeb"
+url = "https://github.com/jdx/usage/releases/download/v7.7.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 

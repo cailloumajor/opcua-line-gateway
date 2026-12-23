@@ -358,9 +358,9 @@ dependencies = [
 
 [[package]]
 name = "cc"
-version = "1.14.0"
+version = "1.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
 dependencies = [
  "find-msvc-tools",
  "jobserver",
@@ -1277,9 +1277,9 @@ dependencies = [
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libm"
@@ -1577,9 +1577,9 @@ checksum = "3637c05577168127568a64e9dc5a6887da720efef07b3d9472d45f63ab191166"
 
 [[package]]
 name = "performables"
-version = "0.6.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c6703036f8075694c546f3a79c98590c767b7c5d2e71d4ad69a8727a49fdb00"
+checksum = "18257e62d5092b039a80a4e204b937eba95cf0c9447544ba36b3846aceb5e275"
 dependencies = [
  "derive_more",
  "libc",
@@ -2250,9 +2250,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "smallvec"
-version = "1.16.6"
+version = "1.16.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
+checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
 
 [[package]]
 name = "socket2"
@@ -2396,18 +2396,18 @@ dependencies = [
 
 [[package]]
 name = "thread_aware"
-version = "0.12.4"
+version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d306c299637987fd14e402c9c92c5b34f2aec037defd79ad70fc2eb09d72a00d"
+checksum = "d6198e769551f6c9013cff0df51be3c338505135aa2c2bbe756228987ee3b295"
 dependencies = [
  "thread_aware_core",
 ]
 
 [[package]]
 name = "thread_aware_core"
-version = "0.1.5"
+version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "945ca176c9baaf94a66c9fac0e8178e05657edd1881117f4575b55461499261b"
+checksum = "77b44080295e260835cba1a51b23e0df253651de9611e704fec802a9db5b8a6f"
 
 [[package]]
 name = "thread_local"
@@ -2420,9 +2420,9 @@ dependencies = [
 
 [[package]]
 name = "tick"
-version = "0.11.0"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b2d5360816b4842558e66d928a8802933209a2204400a4321aae7576a42114b"
+checksum = "9b673a458763818b0e3085586c1abead24df84c09ed1c2626100b97dc0696b8e"
 dependencies = [
  "performables",
  "pin-project-lite",
