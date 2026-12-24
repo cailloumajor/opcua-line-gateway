@@ -10,9 +10,9 @@
     <https_port from_env="PORT2"/>
     <openSSL>
       <server>
-        <caConfig>certs/ca.crt</caConfig>
-        <certificateFile>certs/server.crt</certificateFile>
-        <privateKeyFile>certs/server.key</privateKeyFile>
+        <caConfig>../../dev/pki/ca.crt</caConfig>
+        <certificateFile>../../dev/pki/clickhouse/server.crt</certificateFile>
+        <privateKeyFile>../../dev/pki/clickhouse/server.key</privateKeyFile>
         <loadDefaultCAFile>false</loadDefaultCAFile>
         <verificationMode>strict</verificationMode>
       </server>

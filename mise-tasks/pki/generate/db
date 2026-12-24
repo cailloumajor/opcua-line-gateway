@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#MISE description = "Create or replace local ClickHouse server and client certificates and keys"
+
+set -euo pipefail
+umask 077
+
+pki=dev/pki
+dir=$pki/clickhouse
+ca_key=$pki/ca.key
+if [[ ! -f $ca_key || ! -f $pki/ca.crt ]]; then
+    echo "Missing development CA. Run mise run pki:init first." >&2
+    exit 1
+fi
+
+mkdir -p "$dir"
+tmp=$(mktemp -d "$dir/.issue.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+
+options=(--ca "$pki/ca.crt" --ca-key "$ca_key" --not-after 8760h --no-password --insecure)
+
+step certificate create localhost "$tmp/server.crt" "$tmp/server.key" \
+    --san localhost --san 127.0.0.1 "${options[@]}"
+step certificate create opcua-line-gateway "$tmp/client.crt" "$tmp/client.key" "${options[@]}"
+
+step certificate verify "$tmp/server.crt" --roots "$pki/ca.crt"
+step certificate verify "$tmp/client.crt" --roots "$pki/ca.crt"
+mv "$tmp"/{server,client}.{crt,key} "$dir/"

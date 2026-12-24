@@ -23,6 +23,7 @@ rumdl = "latest"
 rust = { version = "1.100.1", components = "rust-analyzer", profile = "default" }
 shellcheck = "latest"
 shfmt = "latest"
+step = "latest"
 tombi = "latest"
 typos = "latest"
 usage = "latest"

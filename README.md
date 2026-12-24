@@ -235,3 +235,31 @@ A request answered just before a connection loss, whose request code was not
 reset yet when the gateway reconnects, also gets its response code overwritten
 with `93`, although it succeeded. The machine program should therefore act on a
 response code as soon as it gets it.
+
+## Local ClickHouse certificates
+
+Before starting `clickhouse-dev`, run these tasks from the project root:
+
+```sh
+mise run pki:init
+mise run pki:generate:db
+```
+
+New development CAs use an unencrypted private key (`dev/pki/ca.key`).
+Keep this key local and private. Do not trust this CA system-wide.
+`pki:init` preserves existing CAs. If your CA key is already encrypted,
+`step` will still prompt for its password during certificate generation.
+
+`pki:generate:db` writes the server and client certificates and unencrypted keys
+to `dev/pki/clickhouse/`.
+ClickHouse uses `server.crt` and `server.key` for `localhost` and `127.0.0.1`.
+Configure the gateway's ClickHouse TLS settings with these paths relative
+to the project root:
+
+* `ca_file` → `dev/pki/ca.crt`
+* `cert_file` → `dev/pki/clickhouse/client.crt`
+* `key_file` → `dev/pki/clickhouse/client.key`
+
+To renew the one-year certificates, run `mise run pki:generate:db`
+again and restart ClickHouse. This replaces both certificate and key pairs
+while preserving the CA.
