@@ -27,16 +27,14 @@ The configuration structure is described in this [documentation](docs/configurat
 
 ### Credentials
 
-Credentials (ClickHouse and OPC-UA servers usernames and passwords) are kept out
-of the configuration file. They are read from a `credentials.toml` file, in the
-directory pointed to by the `CREDENTIALS_DIRECTORY` environment variable, which
-is set by [systemd credentials](https://systemd.io/CREDENTIALS/) or a similar
-mechanism:
+Set the ClickHouse username in `config.toml` under `[traceability.database]`.
+The gateway reads passwords and OPC-UA usernames from `credentials.toml` in
+the directory pointed to by `CREDENTIALS_DIRECTORY`, provided by
+[systemd credentials](https://systemd.io/CREDENTIALS/) or a similar mechanism:
 
 ```toml
-[database]
-user = "…"
-password = "…"
+# Omit this key when using a ClickHouse client certificate.
+database_password = "…"
 
 # Keys are the machines identifiers of the configuration file.
 [opc_ua.machine1]
@@ -44,8 +42,8 @@ user = "…"
 password = "…"
 ```
 
-The database credential is required. Machines without an entry in the `opc_ua`
-table use anonymous authentication.
+The file is required even if empty. Machines without an entry in `opc_ua`
+use anonymous authentication.
 
 ## Systemd service
 
@@ -57,7 +55,8 @@ instance per host.
 The service only starts once both `/etc/opcua-line-gateway/config.toml` and
 `/etc/credstore/opcua-line-gateway.toml` exist. Commented examples of these
 files are shipped in `/usr/share/doc/opcua-line-gateway/examples`, to be copied
-and adapted:
+and adapted. Before starting the service, complete the
+[ClickHouse setup](docs/clickhouse.md#server-setup):
 
 ```sh
 examples=/usr/share/doc/opcua-line-gateway/examples
@@ -84,16 +83,10 @@ into `pki_dir/trusted`.
 
 ### Database
 
-The gateway inserts into ClickHouse as the user set in `config.toml`, which
-needs the `traceability_gateway` role defined in the
-[schema](clickhouse/tables/traceability.sql).
-
-Inserts are synchronous: the gateway sets `async_insert=0` on every query, so
-that a successful response means the rows are written before they are removed
-from the local cache. Rows are already batched by the gateway, which drains its
-queues periodically, so asynchronous inserts would bring nothing. The user's
-settings profile must therefore allow this setting: if a constraint forces
-`async_insert`, every insert fails and the service exits on the first draining.
+Apply [ClickHouse migrations](docs/clickhouse.md#apply-migrations) before
+deploying the gateway. The gateway checks the schema version at startup.
+See the [ClickHouse guide](docs/clickhouse.md) for user creation, connection
+checks and recovery after a failed migration.
 
 ### Operation
 
@@ -238,28 +231,5 @@ response code as soon as it gets it.
 
 ## Local ClickHouse certificates
 
-Before starting `clickhouse-dev`, run these tasks from the project root:
-
-```sh
-mise run pki:init
-mise run pki:generate:db
-```
-
-New development CAs use an unencrypted private key (`dev/pki/ca.key`).
-Keep this key local and private. Do not trust this CA system-wide.
-`pki:init` preserves existing CAs. If your CA key is already encrypted,
-`step` will still prompt for its password during certificate generation.
-
-`pki:generate:db` writes the server and client certificates and unencrypted keys
-to `dev/pki/clickhouse/`.
-ClickHouse uses `server.crt` and `server.key` for `localhost` and `127.0.0.1`.
-Configure the gateway's ClickHouse TLS settings with these paths relative
-to the project root:
-
-* `ca_file` → `dev/pki/ca.crt`
-* `cert_file` → `dev/pki/clickhouse/client.crt`
-* `key_file` → `dev/pki/clickhouse/client.key`
-
-To renew the one-year certificates, run `mise run pki:generate:db`
-again and restart ClickHouse. This replaces both certificate and key pairs
-while preserving the CA.
+Follow the [local setup](docs/clickhouse.md#local-development) to generate
+certificates before running `mise run db:migrate` for the first time.

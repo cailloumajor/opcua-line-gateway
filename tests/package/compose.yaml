@@ -7,18 +7,18 @@ services:
       CLICKHOUSE_PASSWORD: pkgtest # betterleaks:allow
       # Allow the default user to create the roles defined in the schema.
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
-      CH_DATABASE: traceability
+      CLICKHOUSE_DB: traceability
+    ports:
+      - "127.0.0.1::9000"
     healthcheck:
       test: >-
         clickhouse client
         --password "$$CLICKHOUSE_PASSWORD"
-        --query "SELECT 1 FROM $${CH_DATABASE}.part_sheet_operation LIMIT 0"
+        --database "$${CLICKHOUSE_DB}" --query "SELECT 1"
       interval: 2s
       retries: 30
     volumes:
       - ./clickhouse-config.xml:/etc/clickhouse-server/config.d/package-tests.xml:ro
-      - ../../clickhouse/tables:/tables:ro
-      - ./clickhouse-init.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
 
   debian:
     build: .

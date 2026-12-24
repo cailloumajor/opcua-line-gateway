@@ -22,8 +22,7 @@ pub fn init_database() -> (TraceabilityDatabaseConfig, SecretString) {
     let tcp_port = env::var("CLICKHOUSE_TEST_TCP_PORT")
         .expect("CLICKHOUSE_TEST_TCP_PORT should be set by the Nextest task");
 
-    // Drop the testing database.
-    let drop_cmd = cmd!(
+    let recreate_db_cmd = cmd!(
         "clickhouse",
         "client",
         "--host",
@@ -31,31 +30,23 @@ pub fn init_database() -> (TraceabilityDatabaseConfig, SecretString) {
         "--port",
         &tcp_port,
         "--query",
-        format!("DROP DATABASE IF EXISTS {database}")
+        format!("DROP DATABASE IF EXISTS {database}; CREATE DATABASE {database}")
     );
-    drop_cmd
+    recreate_db_cmd
         .run()
-        .expect("dropping the traceability database should not fail");
+        .expect("recreating the traceability database should not fail");
 
-    // Create database and tables for traceability tests.
-    let sql_path = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/clickhouse/tables/traceability.sql"
+    let migrate_cmd = cmd!(
+        "migrate",
+        "-path",
+        concat!(env!("CARGO_MANIFEST_DIR"), "/migrations"),
+        "-database",
+        format!("clickhouse://127.0.0.1:{tcp_port}?username=default&database={database}"),
+        "up"
     );
-    let tables_create_cmd = cmd!(
-        "clickhouse",
-        "client",
-        "--host",
-        "127.0.0.1",
-        "--port",
-        &tcp_port,
-        format!("--param_database={database}"),
-        "--queries-file",
-        sql_path
-    );
-    tables_create_cmd
+    migrate_cmd
         .run()
-        .expect("executing traceability tables creation SQL should not fail");
+        .expect("applying traceability migrations should not fail");
 
     // Create an user with a password, and assign him to the traceability role.
     let user = format!("test_{test_name}");
@@ -112,7 +103,7 @@ pub async fn wait_archived_part_sheets(
 
     tokio::time::timeout(Duration::from_secs(5), async {
         loop {
-            let output = cmd!(
+            let query_cmd = cmd!(
                 "clickhouse",
                 "client",
                 "--host",
@@ -122,9 +113,10 @@ pub async fn wait_archived_part_sheets(
                 format!("--param_part_id={part_id}"),
                 "--query",
                 &query
-            )
-            .read()
-            .expect("querying the archived part sheets should not fail");
+            );
+            let output = query_cmd
+                .read()
+                .expect("querying the archived part sheets should not fail");
             let rows = output
                 .lines()
                 .map(|line| serde_json::from_str(line).expect("rows should be valid JSON"))

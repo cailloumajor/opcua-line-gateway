@@ -17,14 +17,8 @@ and Grafana. Run it from a checkout of this repository.
 
 ## ClickHouse read-only user
 
-The [schema](../clickhouse/tables/traceability.sql) defines a
-`traceability_viewer` role, allowed to read the part sheet tables only. Apply the
-schema again if it predates this role (all statements are idempotent):
-
-```sh
-clickhouse client --param_database=traceability \
-    --queries-file clickhouse/tables/traceability.sql
-```
+Apply the [database migrations](clickhouse.md#apply-migrations) to create the
+`traceability_viewer` role, which can read only the part sheet tables.
 
 Create the user Grafana connects as, with a password of your choice:
 

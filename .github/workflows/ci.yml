@@ -44,6 +44,7 @@ jobs:
             package:
               - Cargo.toml
               - debian/**
+              - migrations/**
               - mise.toml
               - mise-tasks/test-deb
               - tests/package/**
