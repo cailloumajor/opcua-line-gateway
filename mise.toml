@@ -35,23 +35,43 @@ init = [
   "mkdir -p .clickhouse/dev",
   "cd .clickhouse/dev",
 ]
-port = { expect = [8123, 9000, 8443], bump = true }
-run = 'exec clickhouse server --config-file="$CLICKHOUSE_CONFIG"'
-ready_cmd = "clickhouse client --host 127.0.0.1 --port \"$PORT1\" --query 'SELECT 1'"
+ports.http = { auto = true, base = 18123 }
+ports.https = { auto = true, base = 18443 }
+ports.tcp = { auto = true, base = 19000 }
+run = '''
+exec clickhouse server --config-file="$CLICKHOUSE_CONFIG" -- \
+  --http_port="$CLICKHOUSE_DEV_HTTP_PORT" \
+  --tcp_port="$CLICKHOUSE_DEV_TCP_PORT" \
+  --https_port="$CLICKHOUSE_DEV_HTTPS_PORT"
+'''
+ready_cmd = 'clickhouse client --host 127.0.0.1 --port "$CLICKHOUSE_DEV_TCP_PORT" --query "SELECT 1"'
 
 [daemons.clickhouse-integration]
 init = [
-  'export CLICKHOUSE_CONFIG="$PWD/clickhouse/server.xml"',
+  'export CLICKHOUSE_CONFIG="$PWD/clickhouse/integration.xml"',
   "mkdir -p .clickhouse/integration",
   "cd .clickhouse/integration",
 ]
-port = { expect = [8123, 9000], bump = true }
-run = 'exec clickhouse server --config-file="$CLICKHOUSE_CONFIG"'
-ready_cmd = "clickhouse client --host 127.0.0.1 --port \"$PORT1\" --query 'SELECT 1'"
+ports.http = { auto = true, base = 28123 }
+ports.tcp = { auto = true, base = 29000 }
+run = '''
+exec clickhouse server --config-file="$CLICKHOUSE_CONFIG" -- \
+  --http_port="$CLICKHOUSE_INTEGRATION_HTTP_PORT" \
+  --tcp_port="$CLICKHOUSE_INTEGRATION_TCP_PORT"
+'''
+ready_cmd = 'clickhouse client --host 127.0.0.1 --port "$CLICKHOUSE_INTEGRATION_TCP_PORT" --query "SELECT 1"'
+
+[env]
+DATABASE_NAME = "opcua_line_gateway_dev"
 
 [shell_alias]
 # podman compose for package tests
 pcpt = 'podman compose --project-directory {{ [config_root, "tests/package"] | join_path | quote }}'
+
+[tasks."db:client"]
+description = "Start a client to the local ClickHouse database"
+daemons = ["clickhouse-dev"]
+run = 'clickhouse client --host 127.0.0.1 --port "$CLICKHOUSE_DEV_TCP_PORT" --database "$DATABASE_NAME"'
 
 [tasks.build-test-deb]
 description = "Build Debian package for tests"
