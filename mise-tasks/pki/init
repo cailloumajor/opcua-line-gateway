@@ -7,8 +7,6 @@ umask 077
 dir=dev/pki
 ca_key=$dir/ca.key
 mkdir -p "$dir"
-tmp=$(mktemp -d "$dir/.issue.XXXXXXXX")
-trap 'rm -rf "$tmp"' EXIT
 
 if [[ -f $ca_key && -f $dir/ca.crt ]]; then
     echo "Development CA already exists."
@@ -18,7 +16,5 @@ if [[ -e $ca_key || -e $dir/ca.crt ]]; then
     echo "Incomplete development CA. Refusing to replace them." >&2
     exit 1
 fi
-step certificate create "Line Gateway Development CA" "$tmp/ca.crt" "$tmp/ca.key" \
+step certificate create "Line Gateway Development CA" "$dir/ca.crt" "$ca_key" \
     --profile root-ca --not-after 87600h --no-password --insecure
-mv "$tmp/ca.key" "$ca_key"
-mv "$tmp/ca.crt" "$dir/"
