@@ -106,6 +106,10 @@ impl TraceabilityDatabase {
         })
     }
 
+    pub(crate) async fn check_migrations(&self) -> anyhow::Result<()> {
+        super::migrations::check_migrations(&self.client).await
+    }
+
     /// Start a task to periodically drain the part sheets to the database, according
     /// to provided period. Runs forever until provided shutdown is triggered.
     ///

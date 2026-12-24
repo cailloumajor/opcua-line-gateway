@@ -30,12 +30,14 @@ pub async fn run_main(
         config.traceability.queues_not_draining_threshold,
     ));
 
-    // Create traceability database client and fetch the general part sheet columns.
+    // Create traceability database client and verify the schema.
     let db_config = &config.traceability.database;
     let db_cache = Arc::clone(&traceability_cache);
     let traceability_database =
         TraceabilityDatabase::from_config(db_config, credentials.database_password, db_cache)
             .context("Failed to initialize traceability database client")?;
+
+    traceability_database.check_migrations().await?;
 
     // Start part sheets draining task, failing if initial drain and insertion fails.
     let draining_task = traceability_database

@@ -12,6 +12,7 @@ editorconfig-checker = "latest"
 "github:caniko/pkl-lsp" = "latest"
 "github:docker/docker-language-server" = "latest"
 "github:mhersson/mpls" = "latest"
+gomigrate = "latest"
 hadolint = "latest"
 hk = "latest"
 marksman = "latest"
@@ -72,6 +73,17 @@ pcpt = 'podman compose --project-directory {{ [config_root, "tests/package"] | j
 description = "Start a client to the local ClickHouse database"
 daemons = ["clickhouse-dev"]
 run = 'clickhouse client --host 127.0.0.1 --port "$CLICKHOUSE_DEV_TCP_PORT" --database "$DATABASE_NAME"'
+
+[tasks."db:migrate"]
+description = "Apply the migrations to the local ClickHouse database"
+daemons = ["clickhouse-dev"]
+run = '''
+clickhouse client --host 127.0.0.1 --port "$CLICKHOUSE_DEV_TCP_PORT" \
+  --query "CREATE DATABASE IF NOT EXISTS \`$DATABASE_NAME\`"
+migrate -path migrations \
+  -database "clickhouse://127.0.0.1:$CLICKHOUSE_DEV_TCP_PORT?username=default&database=$DATABASE_NAME" \
+  up
+'''
 
 [tasks.build-test-deb]
 description = "Build Debian package for tests"

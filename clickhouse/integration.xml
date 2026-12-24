@@ -1,13 +1,13 @@
 <!--
     Minimal ClickHouse server configuration for integration tests: plain HTTP
-    only (no TLS, so no certificate needed), and no access management, since
-    roles and grants from migrations are skipped by the tests.
+    and native TCP for migrations, with access management for test roles.
 -->
 <clickhouse>
     <logger>
         <console>true</console>
     </logger>
     <path>./</path>
+    <access_control_path>access/</access_control_path>
     <listen_host>127.0.0.1</listen_host>
     <profiles>
         <default/>
@@ -15,6 +15,7 @@
     <users>
         <default>
             <password/>
+            <access_management>1</access_management>
             <networks>
                 <ip>127.0.0.1</ip>
             </networks>

@@ -29,5 +29,11 @@ $pc up --build --wait --wait-timeout 60 || {
     exit "$status"
 }
 
+# Apply the schema through the native port published on loopback.
+endpoint=$($pc port clickhouse 9000)
+migrate -path migrations \
+    -database "clickhouse://$endpoint?username=default&password=pkgtest&database=traceability" \
+    up
+
 # Run tests with bats.
 $pc exec debian /opt/bats/bin/bats --abort /tests
