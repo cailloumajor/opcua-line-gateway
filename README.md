@@ -90,8 +90,9 @@ checks and recovery after a failed migration.
 
 ### Operation
 
-Logs are written in files in `/var/log/opcua-line-gateway/` directory, rotated and
-compressed daily.
+The gateway writes logs to `/var/log/opcua-line-gateway/opcua-line-gateway.log`.
+`logrotate` rotates nonempty logs weekly and compresses each rotated file at the
+next rotation.
 
 Log verbosity is set by `RUST_LOG` in the unit (`info` by default); override it
 with `sudo systemctl edit opcua-line-gateway` rather than by editing the

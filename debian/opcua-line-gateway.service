@@ -33,7 +33,7 @@ StateDirectoryMode=0750
 WorkingDirectory=%S/opcua-line-gateway
 LogsDirectory=opcua-line-gateway
 
-# Logs are emitted to daily rotated files in the logs directory by `tracing`.
+# `tracing` writes to the log file, which `logrotate` rotates weekly.
 Environment=RUST_LOG=info
 
 # Termination signals trigger a graceful shutdown of the OPC-UA sessions and of
