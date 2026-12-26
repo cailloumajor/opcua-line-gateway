@@ -21,7 +21,8 @@ services:
         - --database
         - traceability
         - --query
-        - SELECT 1
+        # Keep the query free of spaces to avoid argument splitting in CI.
+        - SELECT(1)
       interval: 2s
       retries: 30
     volumes:
