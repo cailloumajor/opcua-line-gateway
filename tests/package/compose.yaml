@@ -11,10 +11,17 @@ services:
     ports:
       - "127.0.0.1::9000"
     healthcheck:
-      test: >-
-        clickhouse client
-        --password "$$CLICKHOUSE_PASSWORD"
-        --database "$${CLICKHOUSE_DB}" --query "SELECT 1"
+      # ClickHouse 26.12 has no shell, so invoke the client directly.
+      test:
+        - CMD
+        - clickhouse
+        - client
+        - --password
+        - pkgtest # betterleaks:allow
+        - --database
+        - traceability
+        - --query
+        - SELECT 1
       interval: 2s
       retries: 30
     volumes:
