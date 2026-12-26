@@ -5,7 +5,7 @@
 arbitre = "latest"
 betterleaks = "latest"
 cargo-deny = "latest"
-clickhouse = "26.11"
+clickhouse = "26.12"
 cocogitto = "latest"
 editorconfig-checker = "latest"
 "github:JFRyy/systemd-lsp" = "latest"
