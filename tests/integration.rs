@@ -1,7 +1,7 @@
 //! Integration tests of the gateway, with OPC-UA servers exposing machines according
 //! to the traceability information model (see `docs/information-model.md`).
 
-use std::time::{Duration, SystemTime};
+use std::time::Duration;
 
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
@@ -9,7 +9,6 @@ use opcua::types::Variant;
 use opcua_line_gateway::TimeProvider;
 use serde_json::json;
 use tempfile::TempDir;
-use tick::SimpleClock;
 use tracing_subscriber::EnvFilter;
 
 use self::utils::database::{init_database, wait_archived_part_sheets};
@@ -164,7 +163,7 @@ async fn initial_request_refused() {
     mailbox_out.write_general(general::RAW_BATCH, "AA");
     mailbox_out.write_request(request::CREATE_PART_ID);
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -212,7 +211,7 @@ async fn initial_request_reset() {
 
     mailbox.write_response(RESPONSE_OK);
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -239,10 +238,7 @@ async fn create_part_id() {
     let mailbox = server.mailbox("TraceabilityMailboxOP10");
 
     let fake_time = "3044-11-12 00:00:00Z".parse::<Timestamp>().unwrap();
-    let fake_system_time =
-        SystemTime::try_from(fake_time).expect("fake time should be in supported range");
-    let time_provider =
-        TimeProvider::new(SimpleClock::new_frozen_at(fake_system_time), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(fake_time, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -277,7 +273,7 @@ async fn heartbeat_changes() {
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -313,7 +309,7 @@ async fn request_handled_in_its_mailbox() {
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -368,7 +364,7 @@ async fn simultaneous_requests_in_mailboxes() {
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -423,7 +419,7 @@ async fn general_part_sheet_roundtrip() {
     let server_a = OpcUaTestServer::start(false, temp_dir.path(), machine_op10()).await;
     let server_b = OpcUaTestServer::start(true, temp_dir.path(), machine_op20()).await;
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),
@@ -480,7 +476,7 @@ async fn part_sheets_archived_from_their_mailbox() {
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
-    let time_provider = TimeProvider::new(SimpleClock::new_frozen(), TimeZone::UTC);
+    let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
     let gateway = TestGateway::start(
         temp_dir.path(),

@@ -1,31 +1,36 @@
 use jiff::tz::TimeZone;
 use jiff::{Timestamp, ZonedDateTime};
-use tick::SimpleClock;
 
-/// Represents a time provider to be used in this project.
+/// Provides the current time in UTC and in the configured time zone.
 #[derive(Clone)]
 pub struct TimeProvider {
-    /// Clock provider.
-    clock: SimpleClock,
-    /// System timezone.
+    /// Fixed timestamp for deterministic tests.
+    /// Uses the system clock when `None`.
+    fixed_time: Option<Timestamp>,
+    /// Time zone used to determine the local date and time.
     tz: TimeZone,
 }
 
 impl TimeProvider {
-    /// Creates a new [`TimeProvider`] from anything that can be turned
-    /// into a [`SimpleClock`], and a time zone.
-    pub fn new<C>(clock: C, tz: TimeZone) -> Self
-    where
-        C: Into<SimpleClock>,
-    {
-        let clock = clock.into();
+    /// Creates a new [`TimeProvider`] using the system clock and the given time zone.
+    pub fn new(tz: TimeZone) -> Self {
+        Self {
+            fixed_time: None,
+            tz,
+        }
+    }
 
-        Self { clock, tz }
+    /// Creates a new [`TimeProvider`] frozen at the given timestamp and timezone.
+    pub fn frozen(time: Timestamp, tz: TimeZone) -> Self {
+        Self {
+            fixed_time: Some(time),
+            tz,
+        }
     }
 
     /// Returns the current system time.
     pub(crate) fn now(&self) -> Timestamp {
-        self.clock.system_time_as()
+        self.fixed_time.unwrap_or_else(Timestamp::now)
     }
 
     /// Returns the time zone aware current time.
@@ -37,24 +42,23 @@ impl TimeProvider {
 #[cfg(test)]
 mod tests {
     use jiff::tz::Offset;
-    use tick::ClockControl;
 
     use super::*;
 
     #[test]
     fn now() {
-        let clock = ClockControl::new();
+        let time = Timestamp::UNIX_EPOCH;
         let tz = TimeZone::fixed(Offset::constant(-5));
-        let time_provider = TimeProvider::new(clock, tz);
+        let time_provider = TimeProvider::frozen(time, tz);
 
         assert_eq!(time_provider.now(), Timestamp::UNIX_EPOCH);
     }
 
     #[test]
     fn now_zoned() {
-        let clock = ClockControl::new();
+        let time = Timestamp::UNIX_EPOCH;
         let tz = TimeZone::fixed(Offset::constant(-5));
-        let time_provider = TimeProvider::new(clock, tz);
+        let time_provider = TimeProvider::frozen(time, tz);
 
         let got = time_provider.now_zoned().to_string();
 
