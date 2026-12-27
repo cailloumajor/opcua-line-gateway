@@ -100,7 +100,6 @@ impl TestGateway {
             .collect();
 
         let credentials = Credentials {
-            database_password: None,
             opc_ua: opcua_creds,
         };
 

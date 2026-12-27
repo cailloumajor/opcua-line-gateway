@@ -30,8 +30,6 @@ pub struct UserPass {
 /// Credentials used through the application.
 #[derive(Deserialize)]
 pub struct Credentials {
-    /// Database password. Only required if using HTTP mode.
-    pub database_password: Option<SecretString>,
     /// OPC-UA servers credentials, mapping server identifier to credential.
     #[serde(default)]
     pub opc_ua: BTreeMap<String, UserPass>,

@@ -27,6 +27,9 @@ services:
       retries: 30
     volumes:
       - ./clickhouse-config.xml:/etc/clickhouse-server/config.d/package-tests.xml:ro
+      - ../fixtures/pki/ca_cert.pem:/pki/ca_cert.pem:ro
+      - ../fixtures/pki/server_cert.pem:/pki/server_cert.pem:ro
+      - ../fixtures/pki/server_key.pem:/pki/server_key.pem:ro
 
   debian:
     build: .
@@ -49,4 +52,7 @@ services:
     volumes:
       - ./bats:/tests:ro
       - ./fixtures:/fixtures:ro
+      - ../fixtures/pki/ca_cert.pem:/pki/ca_cert.pem:ro
+      - ../fixtures/pki/client_cert.pem:/pki/client_cert.pem:ro
+      - ../fixtures/pki/client_key.pem:/pki/client_key.pem:ro
       - ../../target/debian-tests:/pkg:ro

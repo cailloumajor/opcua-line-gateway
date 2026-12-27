@@ -7,7 +7,7 @@
 #
 #   sudo install -m 0644 config.toml /etc/opcua-line-gateway/
 #
-# Secrets are not stored here, but in `/etc/credstore/opcua-line-gateway.toml`,
+# OPC-UA credentials are stored in `/etc/credstore/opcua-line-gateway.toml`,
 # see the `credentials.toml` example next to this one.
 #
 # Durations are written like "100ms", "10s" or "1m".
@@ -52,8 +52,8 @@ excluded_read_nodes = []
 
 # ClickHouse database archiving the part sheets.
 [traceability.database]
-# URL of the ClickHouse HTTP(S) endpoint.
-url = "http://localhost:8123"
+# ClickHouse HTTPS endpoint. The host must match the server certificate.
+url = "https://localhost:8443"
 # Database username.
 user = "line_gateway"
 # Default database to use.
@@ -64,6 +64,17 @@ part_sheets_drain_period = "10s"
 general_part_sheet_table = "part_sheet_general"
 # Table to use for operation part sheet.
 operation_part_sheet_table = "part_sheet_operation"
+
+# Mutual TLS for ClickHouse. The service user must be able to read all three
+# files in PEM format.
+[traceability.database.tls]
+# Trusted CA certificates used to verify the ClickHouse server certificate.
+ca_file = "/etc/opcua-line-gateway/db/ca.crt"
+# Client certificate for the database user above, followed by any intermediate
+# certificates.
+cert_file = "/etc/opcua-line-gateway/db/client.crt"
+# Matching unencrypted private key. Restrict access to root and the service user.
+key_file = "/etc/opcua-line-gateway/db/client.key"
 
 # Connected machines, keyed by an identifier also used in the credentials file
 # and in the logs. At least one machine is required. Copy the two tables below

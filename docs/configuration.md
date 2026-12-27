@@ -118,9 +118,9 @@ ClickHouse database configuration for traceability.
 | general_part_sheet_table | `string` | ✅ | string | Table to use for general part sheet. |
 | operation_part_sheet_table | `string` | ✅ | string | Table to use for operation part sheet. |
 | part_sheets_drain_period | `string` | ✅ | string | Part sheets draining task execution period. |
-| url | `string` | ✅ | Format: [`uri`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) | URL of the ClickHouse HTTP(S) endpoint. |
+| tls | `object` | ✅ | [TlsConfig](#tlsconfig) | mTLS configuration for connecting to the database. |
+| url | `string` | ✅ | Format: [`uri`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) | ClickHouse server URL (must use the `https` scheme). |
 | user | `string` | ✅ | string | Database username. |
-| tls | `object` or `null` |  | [TlsConfig](#tlsconfig) | mTLS configuration for connecting to the database.<br />If not set, the password from credentials file will be used. |
 
 ## TraceabilityMachineConfig
 
