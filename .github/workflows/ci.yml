@@ -81,7 +81,9 @@ jobs:
           hk run commit-msg --from-ref "$BASE_SHA" --to-ref "$HEAD_SHA"
       - name: Ensure Rust toolchain and components are installed
         id: rust-toolchain
-        run: mise install --force rust
+        run: |
+          mise install rust
+          rustup component list --installed
       # rust-cache reads rustc to build its key. Use the toolchain selected by mise.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Run CI task
