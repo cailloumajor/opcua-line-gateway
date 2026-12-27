@@ -38,7 +38,8 @@ with an `access_control_path` and an administrator with `access_management`.
 Keep the native TCP port (9000) and plain HTTP port (8123) on loopback or
 restrict them with a firewall. Only the operator uses the native protocol.
 
-For a remote gateway, configure HTTPS with [client certificate authentication](https://clickhouse.com/docs/operations/external-authenticators/ssl-x509).
+Every gateway, including one on the ClickHouse host, requires HTTPS with
+[client certificate authentication](https://clickhouse.com/docs/operations/external-authenticators/ssl-x509).
 Adapt the TLS section of [server.xml](../clickhouse/server.xml) to the
 server's certificate paths. Set `https_port` (for example 8443), trust the
 client CA in `caConfig` and use `verificationMode` set to `strict`. This
@@ -137,8 +138,10 @@ the redb file throughout.
 
 ## Gateway user
 
-After the migrations, choose one of the following options. Set these
-common fields in `config.toml`, adjusting the URL for the chosen mode:
+After applying the migrations, configure the gateway in `config.toml`.
+Use the HTTPS port and a host name or IP address listed in the server
+certificate's subject alternative names (SANs). For a local server,
+`https://localhost:8443` works if the certificate covers `localhost`.
 
 ```toml
 [traceability.database]
@@ -163,8 +166,8 @@ CREATE USER line_gateway
 GRANT traceability_gateway TO line_gateway;
 ```
 
-Add the following to `config.toml` and omit `database_password` from the
-[credentials file](../README.md#credentials). The file is still required.
+Add the required TLS settings to `config.toml`. These paths match the
+[Debian example](../debian/config.toml).
 
 ```toml
 [traceability.database.tls]
@@ -173,25 +176,29 @@ cert_file = "/etc/opcua-line-gateway/db/client.crt"
 key_file = "/etc/opcua-line-gateway/db/client.key"
 ```
 
-The CA verifies the server name in `url`. Provide the client certificate
-followed by any intermediate certificates in PEM format. Allow the service
-account to read the private key and restrict access to it. The gateway
-checks TLS files during periodic drains. Keep the same SAN when renewing.
+Use PEM files. Put the CA certificates that the gateway trusts for the
+server in `ca.crt`. Put the gateway certificate first in `client.crt`,
+followed by any intermediates. Store the matching unencrypted private key
+in `client.key`. Restrict access to the key to root and the service account.
 
-### Local password
+The gateway checks for certificate changes during periodic drains. When
+rotating the client key, install the matching certificate as well. Keep the
+same client SAN unless you also update the ClickHouse account.
 
-For a gateway on the ClickHouse host, use `url = "http://127.0.0.1:8123"`
-and omit the entire `tls` table. As administrator:
+### Upgrading from HTTP
 
-```sql
-CREATE USER line_gateway
-    IDENTIFIED WITH sha256_password BY '<gateway-password>'
-    HOST LOCAL DEFAULT DATABASE traceability;
-GRANT traceability_gateway TO line_gateway;
-```
-
-Set `database_password` at the top of `/etc/credstore/opcua-line-gateway.toml`
-before any TOML tables. Restart the gateway after changing credentials.
+- Enable [HTTPS on ClickHouse](#server-setup) and provision the three PEM
+  files on the gateway host before upgrading the package.
+- Create a separate certificate user with the same role as the existing
+  gateway user. Adapt the [SQL example](#client-certificate) to use a
+  distinct username. Keep the old account available during the transition.
+- [Verify the connection](#verification) using the new username and
+  certificate. Update the URL, username and TLS paths in `config.toml`.
+- Remove `database_password` from `/etc/credstore/opcua-line-gateway.toml`.
+  Keep the file and any OPC-UA credentials. An empty file is valid.
+- Upgrade and restart the gateway. Confirm that the initial drain succeeds
+  before retiring the old gateway account. The separate migration account
+  keeps its existing authentication method.
 
 ## Verification
 
@@ -215,13 +222,6 @@ curl --fail-with-body --cacert "$certs/ca.crt" \
     -H 'X-ClickHouse-SSL-Certificate-Auth: on' \
     'https://clickhouse.example.org:8443/?database=traceability' \
     --data-binary "$query"
-```
-
-For local password authentication, reuse `query` and let curl prompt:
-
-```sh
-curl --fail-with-body --user line_gateway \
-    'http://127.0.0.1:8123/?database=traceability' --data-binary "$query"
 ```
 
 Expect one row with `line_gateway`, `traceability_gateway`, the latest
@@ -283,7 +283,6 @@ Use the [gateway configuration](#gateway-user) with
 and the actual HTTPS port. Run `mise daemons status clickhouse-dev` to
 check the assigned ports. The [mise configuration](../mise.toml) requests
 HTTP, HTTPS and native TCP starting at 18123, 18443 and 19000 respectively.
-Integration tests use a separate daemon and migrate their own databases.
 
 To inspect the development schema version from an activated shell:
 
@@ -291,6 +290,19 @@ To inspect the development schema version from an activated shell:
 db="clickhouse://127.0.0.1:$CLICKHOUSE_DEV_TCP_PORT?username=default"
 migrate -path migrations -database "$db&database=$DATABASE_NAME" version
 ```
+
+### Test certificates
+
+Both `mise run test:nextest-ci` and `mise run test-deb` use the shared
+[test PKI](../tests/fixtures/pki/) independently of `dev/pki/`. The server
+certificate covers `127.0.0.1` for the integration daemon and `clickhouse`
+for the package tests. Both authenticate the gateway with the client SAN
+`DNS:test-client`. The test keys are public and belong only in tests.
+
+Integration tests create a database and user per test. The Debian package
+tests mount the certificates and keys read-only under `/pki` and create
+`line_gateway` after applying migrations. Both suites use native TCP for
+administration and HTTPS with mTLS for the gateway.
 
 ## Writing a migration
 
@@ -328,13 +340,13 @@ To reverse a change, write a new forward migration.
   inserts are allowed. Check `async_insert` constraints if the query works
   but the initial drain fails.
 - **Authentication failed.** Check the configured username, allowed host
-  and password or SAN with `SHOW CREATE USER line_gateway`. For a tunnel,
-  ensure the remote endpoint is loopback.
+  and certificate SAN with `SHOW CREATE USER line_gateway`. For a migration
+  tunnel, ensure the remote endpoint is loopback.
 - **TLS handshake failed.** Check the server name, CA files, certificate
   chains, validity periods and private key permissions. Inspect the client
   identity with `openssl x509 -in client.crt -noout -dates -ext subjectAltName`.
-- **Invalid configuration.** Supply exactly one of `database_password`
-  and `[traceability.database.tls]`. The password client uses plain HTTP.
+- **Invalid configuration.** Use an `https://` URL and provide `ca_file`,
+  `cert_file` and `key_file` under `[traceability.database.tls]`.
 
 ### Recovering a failed migration
 

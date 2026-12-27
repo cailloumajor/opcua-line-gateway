@@ -120,8 +120,13 @@ For traceability alone, omit all metrics sections. Both modes use
 
 ```toml
 [clickhouse]
-url = "http://localhost:8123"
+url = "https://localhost:8443"
 user = "line_gateway"
+
+[clickhouse.tls]
+ca_file = "/etc/opcua-line-gateway/db/ca.crt"
+cert_file = "/etc/opcua-line-gateway/db/client.crt"
+key_file = "/etc/opcua-line-gateway/db/client.key"
 
 [traceability.database]
 default_database = "traceability"
@@ -139,8 +144,8 @@ machine_nid = 1200
 poll_interval = "5s"
 ```
 
-The example assumes one account with access to the enabled databases. Reuse
-`database_password` or move the existing mTLS settings to `[clickhouse.tls]`.
+The example assumes one account with access to the enabled databases. Move
+the existing mTLS settings to `[clickhouse.tls]`.
 If a site requires separate accounts, scope authentication per capability
 while keeping the endpoint shared.
 

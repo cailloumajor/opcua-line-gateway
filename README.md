@@ -27,16 +27,18 @@ The configuration structure is described in this [documentation](docs/configurat
 
 ### Credentials
 
-Set the ClickHouse username in `config.toml` under `[traceability.database]`.
-The gateway reads passwords and OPC-UA usernames from `credentials.toml` in
-the directory pointed to by `CREDENTIALS_DIRECTORY`, provided by
-[systemd credentials](https://systemd.io/CREDENTIALS/) or a similar mechanism:
+The gateway requires mutual TLS (mTLS) for ClickHouse, even on localhost.
+Set the HTTPS URL and username in `[traceability.database]` and the
+[certificate paths](docs/clickhouse.md#client-certificate) in
+`[traceability.database.tls]` in `config.toml`. If upgrading from HTTP,
+follow the [migration steps](docs/clickhouse.md#upgrading-from-http).
+
+The gateway reads OPC-UA usernames and passwords from `credentials.toml` in
+the directory set by `CREDENTIALS_DIRECTORY`. The Debian service uses
+[systemd credentials](https://systemd.io/CREDENTIALS/) to supply this file.
 
 ```toml
-# Omit this key when using a ClickHouse client certificate.
-database_password = "…"
-
-# Keys are the machines identifiers of the configuration file.
+# Use the machine identifier from config.toml.
 [opc_ua.machine1]
 user = "…"
 password = "…"
@@ -56,7 +58,9 @@ The service only starts once both `/etc/opcua-line-gateway/config.toml` and
 `/etc/credstore/opcua-line-gateway.toml` exist. Commented examples of these
 files are shipped in `/usr/share/doc/opcua-line-gateway/examples`, to be copied
 and adapted. Before starting the service, complete the
-[ClickHouse setup](docs/clickhouse.md#server-setup):
+[ClickHouse setup](docs/clickhouse.md#server-setup) and ensure the
+`opcua-line-gateway` user can read the CA certificate, client certificate
+and private key referenced by `config.toml`.
 
 ```sh
 examples=/usr/share/doc/opcua-line-gateway/examples
