@@ -7,7 +7,7 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opcua::crypto::{SecurityPolicy, X509};
+use opcua::crypto::{CertificateStore, SecurityPolicy};
 use opcua::nodes::{
     ImportedItem, ImportedReference, NodeSetImport, ObjectBuilder, ObjectTypeBuilder,
     VariableBuilder,
@@ -1001,16 +1001,29 @@ impl TestMailbox<'_> {
 }
 
 fn copy_cert_to_trusted(cert_path: &Path, target_pki: &Path) {
-    let raw_cert = std::fs::read(cert_path).expect("reading the certificate should not fail");
-    let x509_cert = X509::from_der(&raw_cert).expect("loading certificate as X509 should not fail");
-    let common_name = x509_cert
-        .common_name()
-        .expect("getting certificate common name should not fail");
-    let digest = x509_cert.thumbprint().as_hex_string();
-    let trusted_cert_name = format!("{common_name} [{digest}].der");
-    std::fs::copy(
-        cert_path,
-        target_pki.join("trusted").join(trusted_cert_name),
-    )
-    .expect("copying the certificate to trusted directory should not fail");
+    let cert =
+        CertificateStore::read_cert(cert_path).expect("reading the certificate should succeed");
+    let trusted_cert_name = CertificateStore::cert_file_name(&cert);
+    let trusted_dir = target_pki.join("trusted");
+    std::fs::create_dir_all(&trusted_dir).expect("creating the trusted directory should succeed");
+    std::fs::copy(cert_path, trusted_dir.join(trusted_cert_name))
+        .expect("copying the certificate to trusted directory should not fail");
+}
+
+#[test]
+fn trust_gateway_certificate_in_fresh_server_pki() {
+    let temp_dir = crate::init();
+    let gateway = gateway_pki_dir(temp_dir.path());
+    let server = temp_dir.path().join("server_pki");
+    assert!(gateway.join("private/opcua-line-gateway-key.pem").is_file());
+    let cert_path = gateway.join("own/opcua-line-gateway-cert.der");
+    copy_cert_to_trusted(&cert_path, &server);
+    let cert =
+        CertificateStore::read_cert(&cert_path).expect("gateway certificate should be readable");
+    assert!(
+        server
+            .join("trusted")
+            .join(CertificateStore::cert_file_name(&cert))
+            .is_file()
+    );
 }

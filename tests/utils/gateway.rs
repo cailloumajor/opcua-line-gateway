@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use opcua::crypto::CertificateStore;
+use opcua::crypto::{ApplicationCertificateKind, CertificateStore};
 use opcua::types::{ApplicationDescription, ApplicationType};
 use opcua_line_gateway::{TimeProvider, run_main};
 use opcua_line_gateway_config::{
@@ -37,19 +37,17 @@ pub fn create_gateway_pki(temp_dir: &Path) {
         discovery_urls: None,
     };
 
+    let pki_dir = gateway_pki_dir(temp_dir);
     let cert_path = Path::new(concat!("own/", env!("CARGO_PKG_NAME"), "-cert.der"));
     let pkey_path = Path::new(concat!("private/", env!("CARGO_PKG_NAME"), "-key.pem"));
-    let (_, cert, key) = CertificateStore::new_with_x509_data(
-        &gateway_pki_dir(temp_dir),
+    CertificateStore::create_certificate_and_key(
+        ApplicationCertificateKind::RSA,
+        &app_description.into(),
         false,
-        Some(cert_path),
-        Some(pkey_path),
-        app_description.into(),
-    );
-    assert!(
-        cert.zip(key).is_some(),
-        "gateway cert and key should have been created"
-    );
+        &pki_dir.join(cert_path),
+        &pki_dir.join(pkey_path),
+    )
+    .expect("gateway cert and key should have been created");
 }
 
 /// Represents a running gateway to be used in tests.
