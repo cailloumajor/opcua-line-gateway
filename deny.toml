@@ -72,9 +72,6 @@ feature-depth = 1
 # Fail CI when an enabled exception no longer matches the dependency graph.
 unused-ignored-advisory = "deny"
 ignore = [
-  # Temporary exception while waiting for a crates.io release with the RSA fix.
-  # https://github.com/FreeOpcUa/async-opcua/issues/321
-  { id = "RUSTSEC-2023-0071", reason = "Waiting for an async-opcua release with rsa 0.10", expiry = "2026-12-31" },
   # "RUSTSEC-0000-0000",
   # { id = "RUSTSEC-0000-0000", reason = "you can specify a reason the advisory is ignored" },
   # "a-crate-that-is-yanked@0.1.1", # you can also ignore yanked crate versions if you wish
