@@ -8,7 +8,6 @@ use jiff::tz::TimeZone;
 use opcua_line_gateway::{TimeProvider, run_main, spawn_signals_handler};
 use opcua_line_gateway_config::{Credentials, LineGatewayConfig};
 use reopen::{Handle as ReopenHandle, Reopen};
-use tick::SimpleClock;
 use tokio_util::sync::CancellationToken;
 use tracing::info;
 use tracing_appender::non_blocking::{NonBlockingBuilder, WorkerGuard};
@@ -36,7 +35,7 @@ async fn main() -> anyhow::Result<()> {
     let tz = TimeZone::try_system().context("Failed to get system timezone")?;
     info!(msg = "got system timezone", ?tz);
 
-    let time_provider = TimeProvider::new(SimpleClock::new_system(), tz);
+    let time_provider = TimeProvider::new(tz);
 
     let shutdown_token = CancellationToken::new();
 
