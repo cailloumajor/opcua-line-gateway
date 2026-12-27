@@ -142,9 +142,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install: false
-      - name: Ensure Rust toolchain and components are installed
-        run: mise install --force rust
+          install_args: rust
       # rust-cache reads rustc to build its key. Use the toolchain selected by mise.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # podman compose delegates to docker-compose, which talks to the Podman
