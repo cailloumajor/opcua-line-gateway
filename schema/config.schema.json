@@ -9,11 +9,12 @@
       "type": "string"
     },
     "machines": {
-      "description": "Connected machines configuration, mapped by machine identifier.",
+      "description": "Connected machines configuration, mapped by machine identifier.\nAt least one machine must be configured.",
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/MachineConfig"
-      }
+      },
+      "minProperties": 1
     },
     "pki_dir": {
       "description": "Root directory of the OPC-UA PKI.",

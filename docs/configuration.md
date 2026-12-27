@@ -9,7 +9,7 @@ OPC-UA line gateway configuration.
 | Property | Type | Required | Possible values | Description |
 | -------- | ---- | -------- | --------------- | ----------- |
 | application_uri | `string` | ✅ | string | Globally unique identifier for the application instance, as of OPC-UA. |
-| machines | `object` | ✅ | [MachineConfig](#machineconfig) | Connected machines configuration, mapped by machine identifier. |
+| machines | `object` | ✅ | [MachineConfig](#machineconfig) | Connected machines configuration, mapped by machine identifier.<br />At least one machine must be configured. |
 | pki_dir | `string` | ✅ | string | Root directory of the OPC-UA PKI. |
 | traceability | `object` | ✅ | [TraceabilityCommonConfig](#traceabilitycommonconfig) | Traceability configuration for all machines. |
 

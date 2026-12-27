@@ -6,7 +6,7 @@ use std::{fs, io};
 use opcua::crypto::SecurityPolicy;
 use opcua::types::MessageSecurityMode;
 use schemars::JsonSchema;
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer, de};
 use thiserror::Error;
 use url::Url;
 
@@ -28,8 +28,6 @@ pub enum LineGatewayConfigError {
     ReadFile(#[source] io::Error),
     #[error(transparent)]
     ParseToml(toml::de::Error),
-    #[error("no OPC-UA server configured, running would be pointless")]
-    EmptyServers,
 }
 
 /// OPC-UA line gateway configuration.
@@ -43,7 +41,26 @@ pub struct LineGatewayConfig {
     /// Traceability configuration for all machines.
     pub traceability: TraceabilityCommonConfig,
     /// Connected machines configuration, mapped by machine identifier.
+    /// At least one machine must be configured.
+    #[serde(deserialize_with = "deserialize_machines")]
+    #[schemars(extend("minProperties" = 1))]
     pub machines: BTreeMap<String, MachineConfig>,
+}
+
+/// Deserialize the machines map, ensuring that at least one machine is configured.
+fn deserialize_machines<'de, D>(
+    deserializer: D,
+) -> Result<BTreeMap<String, MachineConfig>, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let machines = BTreeMap::deserialize(deserializer)?;
+
+    if machines.is_empty() {
+        return Err(de::Error::custom("at least one machine must be configured"));
+    }
+
+    Ok(machines)
 }
 
 impl LineGatewayConfig {
@@ -54,14 +71,7 @@ impl LineGatewayConfig {
     {
         let raw = fs::read_to_string(path).map_err(LineGatewayConfigError::ReadFile)?;
 
-        let config = toml::from_str::<Self>(&raw).map_err(LineGatewayConfigError::ParseToml)?;
-
-        // Validate that we have at least one server configured.
-        if config.machines.is_empty() {
-            return Err(LineGatewayConfigError::EmptyServers);
-        }
-
-        Ok(config)
+        toml::from_str(&raw).map_err(LineGatewayConfigError::ParseToml)
     }
 }
 
