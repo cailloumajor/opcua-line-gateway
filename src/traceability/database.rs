@@ -402,13 +402,15 @@ mod tests {
     use super::*;
 
     // Throwaway test PKI: a CA and two client certificates signed by it.
-    const CA_CERT_PEM: &[u8] = include_bytes!("testdata/ca_cert.pem");
-    const CLIENT_CERT_PEM: &[u8] = include_bytes!("testdata/client_cert.pem");
-    const CLIENT_KEY_PEM: &[u8] = include_bytes!("testdata/client_key.pem");
-    const OTHER_CLIENT_CERT_PEM: &[u8] = include_bytes!("testdata/other_client_cert.pem");
-    const OTHER_CLIENT_KEY_PEM: &[u8] = include_bytes!("testdata/other_client_key.pem");
-    const SERVER_CERT_PEM: &[u8] = include_bytes!("testdata/server_cert.pem");
-    const SERVER_KEY_PEM: &[u8] = include_bytes!("testdata/server_key.pem");
+    const CA_CERT_PEM: &[u8] = include_bytes!("../../tests/fixtures/pki/ca_cert.pem");
+    const CLIENT_CERT_PEM: &[u8] = include_bytes!("../../tests/fixtures/pki/client_cert.pem");
+    const CLIENT_KEY_PEM: &[u8] = include_bytes!("../../tests/fixtures/pki/client_key.pem");
+    const OTHER_CLIENT_CERT_PEM: &[u8] =
+        include_bytes!("../../tests/fixtures/pki/other_client_cert.pem");
+    const OTHER_CLIENT_KEY_PEM: &[u8] =
+        include_bytes!("../../tests/fixtures/pki/other_client_key.pem");
+    const SERVER_CERT_PEM: &[u8] = include_bytes!("../../tests/fixtures/pki/server_cert.pem");
+    const SERVER_KEY_PEM: &[u8] = include_bytes!("../../tests/fixtures/pki/server_key.pem");
 
     mod traceability_database {
         use redb::backends::InMemoryBackend;

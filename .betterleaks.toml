@@ -1,5 +1,5 @@
 # Throwaway private keys used by the database TLS unit tests.
-prefilter = '''attributes["path"] matches `^src/traceability/testdata/(ca|client|other_client|server)_key\.pem$`'''
+prefilter = '''attributes["path"] matches `^tests/fixtures/pki/(ca|client|other_client|server)_key\.pem$`'''
 
 # Keep the Debian example free of inline markers and flag other passwords.
 filter = '''
