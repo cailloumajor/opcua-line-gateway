@@ -1,5 +1,5 @@
 <!--
-    Minimal ClickHouse server configuration for integration tests: plain HTTP
+    Minimal ClickHouse server configuration for integration tests: HTTPS with mutual TLS
     and native TCP for migrations, with access management for test roles.
 -->
 <clickhouse>
@@ -9,6 +9,15 @@
     <path>./</path>
     <access_control_path>access/</access_control_path>
     <listen_host>127.0.0.1</listen_host>
+    <openSSL>
+      <server>
+        <caConfig>../../tests/fixtures/pki/ca_cert.pem</caConfig>
+        <certificateFile>../../tests/fixtures/pki/server_cert.pem</certificateFile>
+        <privateKeyFile>../../tests/fixtures/pki/server_key.pem</privateKeyFile>
+        <loadDefaultCAFile>false</loadDefaultCAFile>
+        <verificationMode>strict</verificationMode>
+      </server>
+    </openSSL>
     <profiles>
         <default/>
     </profiles>

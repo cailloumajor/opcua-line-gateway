@@ -8,7 +8,6 @@ use opcua_line_gateway_config::{
     Credentials, LineGatewayConfig, MachineConfig, TraceabilityCommonConfig,
     TraceabilityDatabaseConfig,
 };
-use secrecy::SecretString;
 use tokio::task::JoinHandle;
 use tokio_util::sync::CancellationToken;
 use tracing::instrument;
@@ -63,7 +62,6 @@ impl TestGateway {
         temp_dir: &Path,
         time_provider: TimeProvider,
         db_config: TraceabilityDatabaseConfig,
-        db_password: SecretString,
         servers: &[&OpcUaTestServer],
     ) -> Self {
         let machines = servers
@@ -102,7 +100,7 @@ impl TestGateway {
             .collect();
 
         let credentials = Credentials {
-            database_password: Some(db_password),
+            database_password: None,
             opc_ua: opcua_creds,
         };
 

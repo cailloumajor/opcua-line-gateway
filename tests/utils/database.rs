@@ -1,24 +1,23 @@
 use std::env;
+use std::path::Path;
 use std::time::Duration;
 
 use duct::cmd;
 use indoc::formatdoc;
-use opcua_line_gateway_config::TraceabilityDatabaseConfig;
-use rand::distr::{Alphanumeric, SampleString};
-use secrecy::SecretString;
+use opcua_line_gateway_config::{TlsConfig, TraceabilityDatabaseConfig};
 use serde_json::Value;
 
 /// Initialize the database, i.e. creates a database (a.k.a. schema) according
 /// to the test name.
 ///
 /// Return the database configuration and password.
-pub fn init_database() -> (TraceabilityDatabaseConfig, SecretString) {
+pub fn init_database() -> TraceabilityDatabaseConfig {
     let test_name = env::var("NEXTEST_TEST_NAME")
         .expect("NEXTEST_TEST_NAME environment variable should be set");
     let database = format!("traceability_it_{test_name}");
 
-    let http_port = env::var("CLICKHOUSE_TEST_HTTP_PORT")
-        .expect("CLICKHOUSE_TEST_HTTP_PORT should be set by the Nextest task");
+    let https_port = env::var("CLICKHOUSE_TEST_HTTPS_PORT")
+        .expect("CLICKHOUSE_TEST_HTTPS_PORT should be set by the Nextest task");
     let tcp_port = env::var("CLICKHOUSE_TEST_TCP_PORT")
         .expect("CLICKHOUSE_TEST_TCP_PORT should be set by the Nextest task");
 
@@ -48,11 +47,11 @@ pub fn init_database() -> (TraceabilityDatabaseConfig, SecretString) {
         .run()
         .expect("applying traceability migrations should not fail");
 
-    // Create an user with a password, and assign him to the traceability role.
+    // Create a user and assign him to the traceability role.
     let user = format!("test_{test_name}");
-    let password = Alphanumeric.sample_string(&mut rand::rng(), 16);
     let query = formatdoc! {"
-        CREATE USER OR REPLACE {user} IDENTIFIED BY {{password: String}};
+        CREATE USER OR REPLACE {user}
+            IDENTIFIED WITH ssl_certificate SAN 'DNS:test-client';
         GRANT traceability_gateway TO {user};
     "};
     let user_create_cmd = cmd!(
@@ -62,7 +61,6 @@ pub fn init_database() -> (TraceabilityDatabaseConfig, SecretString) {
         "127.0.0.1",
         "--port",
         &tcp_port,
-        format!("--param_password={password}"),
         "--query",
         query
     );
@@ -70,17 +68,21 @@ pub fn init_database() -> (TraceabilityDatabaseConfig, SecretString) {
         .run()
         .expect("executing user creation query should not fail");
 
-    let config = TraceabilityDatabaseConfig {
-        url: format!("http://127.0.0.1:{http_port}").parse().unwrap(),
+    let pki = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/pki");
+
+    TraceabilityDatabaseConfig {
+        url: format!("https://127.0.0.1:{https_port}").parse().unwrap(),
         user,
         default_database: database,
         part_sheets_drain_period: Duration::from_millis(100),
         general_part_sheet_table: "part_sheet_general".into(),
         operation_part_sheet_table: "part_sheet_operation".into(),
-        tls: None,
-    };
-
-    (config, password.into())
+        tls: Some(TlsConfig {
+            ca_file: pki.join("ca_cert.pem"),
+            cert_file: pki.join("client_cert.pem"),
+            key_file: pki.join("client_key.pem"),
+        }),
+    }
 }
 
 /// Wait for the part sheets of the given part to have been archived in the given
