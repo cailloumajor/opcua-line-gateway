@@ -35,5 +35,12 @@ migrate -path migrations \
     -database "clickhouse://$endpoint?username=default&password=pkgtest&database=traceability" \
     up
 
+# Authenticate the gateway with the client certificate mounted in Debian.
+$pc exec -T clickhouse clickhouse client --password pkgtest --query "
+    CREATE USER OR REPLACE line_gateway
+        IDENTIFIED WITH ssl_certificate SAN 'DNS:test-client';
+    GRANT traceability_gateway TO line_gateway;
+"
+
 # Run tests with bats.
 $pc exec debian /opt/bats/bin/bats --abort /tests

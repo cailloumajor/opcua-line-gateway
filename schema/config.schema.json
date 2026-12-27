@@ -253,18 +253,11 @@
           "type": "string"
         },
         "tls": {
-          "description": "mTLS configuration for connecting to the database.\nIf not set, the password from credentials file will be used.",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/TlsConfig"
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "description": "mTLS configuration for connecting to the database.",
+          "$ref": "#/$defs/TlsConfig"
         },
         "url": {
-          "description": "URL of the ClickHouse HTTP(S) endpoint.",
+          "description": "ClickHouse server URL (must use the `https` scheme).",
           "type": "string",
           "format": "uri"
         },
@@ -280,7 +273,8 @@
         "default_database",
         "part_sheets_drain_period",
         "general_part_sheet_table",
-        "operation_part_sheet_table"
+        "operation_part_sheet_table",
+        "tls"
       ]
     },
     "TraceabilityMachineConfig": {

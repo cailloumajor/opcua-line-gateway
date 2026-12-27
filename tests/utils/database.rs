@@ -77,11 +77,11 @@ pub fn init_database() -> TraceabilityDatabaseConfig {
         part_sheets_drain_period: Duration::from_millis(100),
         general_part_sheet_table: "part_sheet_general".into(),
         operation_part_sheet_table: "part_sheet_operation".into(),
-        tls: Some(TlsConfig {
+        tls: TlsConfig {
             ca_file: pki.join("ca_cert.pem"),
             cert_file: pki.join("client_cert.pem"),
             key_file: pki.join("client_key.pem"),
-        }),
+        },
     }
 }
 

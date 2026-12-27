@@ -126,7 +126,8 @@ pub struct TraceabilityCommonOpcUaConfig {
 #[derive(Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TraceabilityDatabaseConfig {
-    /// URL of the ClickHouse HTTP(S) endpoint.
+    /// ClickHouse server URL (must use the `https` scheme).
+    #[serde(deserialize_with = "deserialize_db_url")]
     pub url: Url,
     /// Database username.
     pub user: String,
@@ -141,8 +142,24 @@ pub struct TraceabilityDatabaseConfig {
     /// Table to use for operation part sheet.
     pub operation_part_sheet_table: String,
     /// mTLS configuration for connecting to the database.
-    /// If not set, the password from credentials file will be used.
-    pub tls: Option<TlsConfig>,
+    pub tls: TlsConfig,
+}
+
+/// Deserialize the database URL, ensuring HTTPS scheme.
+fn deserialize_db_url<'de, D>(deserializer: D) -> Result<Url, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    let url = Url::deserialize(deserializer)?;
+
+    let scheme = url.scheme();
+    if scheme != "https" {
+        return Err(de::Error::custom(format!(
+            "unsupported scheme `{scheme}`, only `https` is allowed"
+        )));
+    }
+
+    Ok(url)
 }
 
 /// TLS-related configuration.

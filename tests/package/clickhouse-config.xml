@@ -1,4 +1,14 @@
 <clickhouse>
     <!-- Keep the server in the test container's namespaces for Podman health checks. -->
     <filesystem_isolation>disabled</filesystem_isolation>
+    <https_port>8443</https_port>
+    <openSSL>
+        <server>
+            <caConfig>/pki/ca_cert.pem</caConfig>
+            <certificateFile>/pki/server_cert.pem</certificateFile>
+            <privateKeyFile>/pki/server_key.pem</privateKeyFile>
+            <loadDefaultCAFile>false</loadDefaultCAFile>
+            <verificationMode>strict</verificationMode>
+        </server>
+    </openSSL>
 </clickhouse>

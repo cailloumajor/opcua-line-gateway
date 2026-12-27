@@ -3,7 +3,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use std::{fs, io};
 
-use anyhow::{Context as _, anyhow};
+use anyhow::Context as _;
 use clickhouse::Client;
 use futures_util::StreamExt;
 use hyper_rustls::HttpsConnectorBuilder;
@@ -15,7 +15,7 @@ use rustls::crypto::aws_lc_rs;
 use rustls::pki_types::pem::PemObject;
 use rustls::pki_types::{CertificateDer, PrivateKeyDer};
 use rustls::{ClientConfig, RootCertStore};
-use secrecy::{ExposeSecret, SecretSlice, SecretString};
+use secrecy::{ExposeSecret, SecretSlice};
 use thiserror::Error;
 use tokio::task::{JoinError, JoinHandle, spawn_blocking};
 use tokio::time::{MissedTickBehavior, interval};
@@ -42,66 +42,52 @@ enum DrainQueuesError {
     RemoveQueued(redb::Error),
 }
 
-/// CA and client certificate files contents memory.
-#[derive(Debug, Default)]
-struct LoadedTls {
-    ca_cert: Vec<u8>,
-    client_cert: Vec<u8>,
-}
-
-/// TLS state for database client.
-struct TlsState {
-    paths: Arc<TlsConfig>,
-    loaded: Arc<LoadedTls>,
+/// Public TLS certificates used to detect changes in the client identity
+/// or trusted CA.
+///
+/// The private key is intentionally excluded from change detection, as
+/// key rotation necessarily requires issuing a new client certificate.
+/// It is nevertheless reloaded whenever either certificate changes.
+#[derive(Debug, PartialEq, Eq)]
+struct Certificates {
+    /// PEM-encoded CA certificate chain used to verify the server.
+    ca: Vec<u8>,
+    /// PEM-encoded client certificate chain used for mutual TLS.
+    client: Vec<u8>,
 }
 
 /// Database for traceability data archiving.
 pub(crate) struct TraceabilityDatabase {
     /// Traceability database configuration.
-    config: TraceabilityDatabaseConfig,
+    config: Arc<TraceabilityDatabaseConfig>,
     /// ClickHouse client.
     client: Client,
-    /// TLS state of the database client, if applicable.
-    tls_state: Option<TlsState>,
+    /// Loaded TLS certificates.
+    certificates: Arc<Certificates>,
     /// A shareable handle to the traceability cache.
     cache: Arc<TraceabilityCache>,
 }
 
 impl TraceabilityDatabase {
-    /// Create a new [`TraceabilityDatabase`], provided ClickHouse client configuration,
-    /// credentials and traceability cache.
+    /// Create a new [`TraceabilityDatabase`], provided ClickHouse client configuration
+    /// and traceability cache.
     ///
     /// # Errors
     ///
     /// An error is returned if reading the password from the configured file fails.
     pub(crate) fn from_config(
-        config: &TraceabilityDatabaseConfig,
-        password: Option<SecretString>,
+        config: TraceabilityDatabaseConfig,
         cache: Arc<TraceabilityCache>,
     ) -> anyhow::Result<Self> {
-        let (client, tls_state) = match (&config.tls, password) {
-            (None, Some(password)) => (build_client_no_tls(config, password), None),
-            (Some(tls), None) => {
-                let (loaded, tls_config) = reload_tls_config(tls, &Default::default())
-                    .context("Failed to load TLS configuration")?
-                    .expect("loading TLS configuration from empty state should not be None");
-                let state = TlsState {
-                    paths: Arc::new(tls.clone()),
-                    loaded: Arc::new(loaded),
-                };
-                (build_client_tls(config, tls_config), Some(state))
-            }
-            _ => {
-                return Err(anyhow!(
-                    "Invalid provided configuration, should have TLS or password"
-                ));
-            }
-        };
+        let (certificates, tls) = reload_tls_config(&config.tls, None)
+            .context("Failed to load TLS client configuration")?
+            .expect("loading TLS configuration from empty state should not be None");
+        let client = build_client_tls(&config, tls);
 
         Ok(Self {
-            config: config.clone(),
+            config: Arc::new(config),
             client,
-            tls_state,
+            certificates: Arc::new(certificates),
             cache,
         })
     }
@@ -235,18 +221,15 @@ impl TraceabilityDatabase {
     /// Reload TLS configuration and material if applicable.
     #[instrument(err, skip_all)]
     async fn reload_tls(&mut self) -> Result<(), TlsConfigError> {
-        if let Some(tls) = &mut self.tls_state {
-            let sent_paths = Arc::clone(&tls.paths);
-            let sent_loaded = Arc::clone(&tls.loaded);
+        let sent_config = Arc::clone(&self.config);
+        let sent_loaded = Arc::clone(&self.certificates);
 
-            let task_result = spawn_blocking(move || reload_tls_config(&sent_paths, &sent_loaded))
-                .await
-                .map_err(TlsConfigError::ReloadTask)?;
+        let task = spawn_blocking(move || reload_tls_config(&sent_config.tls, Some(&sent_loaded)));
+        let result = task.await.map_err(TlsConfigError::ReloadTask).flatten()?;
 
-            if let Some((loaded, tls_config)) = task_result? {
-                self.client = build_client_tls(&self.config, tls_config);
-                tls.loaded = Arc::new(loaded);
-            }
+        if let Some((loaded, tls_config)) = result {
+            self.client = build_client_tls(&self.config, tls_config);
+            self.certificates = Arc::new(loaded);
         }
 
         Ok(())
@@ -332,53 +315,23 @@ fn build_tls_config(
 /// and the new TLS configuration, else return [`None`].
 fn reload_tls_config(
     paths: &TlsConfig,
-    loaded: &LoadedTls,
-) -> Result<Option<(LoadedTls, ClientConfig)>, TlsConfigError> {
-    let ca_cert = fs::read(&paths.ca_file).map_err(TlsConfigError::ReadCaCert)?;
-    let client_cert = fs::read(&paths.cert_file).map_err(TlsConfigError::ReadClientCert)?;
+    loaded: Option<&Certificates>,
+) -> Result<Option<(Certificates, ClientConfig)>, TlsConfigError> {
+    let ca = fs::read(&paths.ca_file).map_err(TlsConfigError::ReadCaCert)?;
+    let client = fs::read(&paths.cert_file).map_err(TlsConfigError::ReadClientCert)?;
 
-    if ca_cert == loaded.ca_cert && client_cert == loaded.client_cert {
+    let new_certs = Certificates { ca, client };
+
+    if loaded.is_some_and(|l| &new_certs == l) {
         // Nothing changed, TLS configuration is not reloaded.
         return Ok(None);
     }
 
     let key = SecretSlice::from(fs::read(&paths.key_file).map_err(TlsConfigError::ReadClientKey)?);
 
-    let tls_config = build_tls_config(&ca_cert, &client_cert, &key)?;
+    let tls_config = build_tls_config(&new_certs.ca, &new_certs.client, &key)?;
 
-    Ok(Some((
-        LoadedTls {
-            ca_cert,
-            client_cert,
-        },
-        tls_config,
-    )))
-}
-
-/// Create a builder for the HTTP client underlying the database client, closing
-/// idle connections in the background.
-fn hyper_client_builder() -> HyperClientBuilder {
-    let mut builder = HyperClientBuilder::new(TokioExecutor::new());
-    builder
-        .pool_idle_timeout(Duration::from_secs(2))
-        .pool_timer(TokioTimer::new());
-    builder
-}
-
-/// Apply the settings common to all security modes to the provided database client.
-fn traceability_database_client(client: Client, config: &TraceabilityDatabaseConfig) -> Client {
-    client
-        .with_url(config.url.as_str())
-        .with_database(&config.default_database)
-        .with_header("X-ClickHouse-User", &config.user)
-        .with_setting("async_insert", "0")
-}
-
-/// Build the database client without TLS, provided the configuration and password.
-fn build_client_no_tls(config: &TraceabilityDatabaseConfig, password: SecretString) -> Client {
-    let client = Client::with_http_client(hyper_client_builder().build_http())
-        .with_header("X-ClickHouse-Key", password.expose_secret());
-    traceability_database_client(client, config)
+    Ok(Some((new_certs, tls_config)))
 }
 
 /// Build the database client with TLS, provided the configuration and TLS config.
@@ -388,9 +341,16 @@ fn build_client_tls(config: &TraceabilityDatabaseConfig, tls_config: ClientConfi
         .https_only()
         .enable_http1()
         .build();
-    let client = Client::with_http_client(hyper_client_builder().build(connector))
-        .with_header("X-ClickHouse-SSL-Certificate-Auth", "on");
-    traceability_database_client(client, config)
+    let hyper_client = HyperClientBuilder::new(TokioExecutor::new())
+        .pool_idle_timeout(Duration::from_secs(2))
+        .pool_timer(TokioTimer::new())
+        .build(connector);
+    Client::with_http_client(hyper_client)
+        .with_url(config.url.as_str())
+        .with_database(&config.default_database)
+        .with_header("X-ClickHouse-User", &config.user)
+        .with_setting("async_insert", "0")
+        .with_header("X-ClickHouse-SSL-Certificate-Auth", "on")
 }
 
 #[cfg(test)]
@@ -508,17 +468,17 @@ mod tests {
                 part_sheets_drain_period: Duration::ZERO,
                 general_part_sheet_table: "".into(),
                 operation_part_sheet_table: "".into(),
-                tls: Some(TlsConfig {
+                tls: TlsConfig {
                     ca_file: ca_file_path.clone(),
                     cert_file: client_cert_path.clone(),
                     key_file: client_key_path.clone(),
-                }),
+                },
             };
             let redb = redb::Builder::new()
                 .create_with_backend(InMemoryBackend::new())
                 .expect("building an in-memory redb should not fail");
             let cache = Arc::new(TraceabilityCache::new(redb, 0));
-            let mut db_client = TraceabilityDatabase::from_config(&config, None, cache)
+            let mut db_client = TraceabilityDatabase::from_config(config, cache)
                 .expect("creating database client should not fail");
 
             db_client
@@ -671,12 +631,12 @@ mod tests {
                 CLIENT_KEY_PEM,
             );
 
-            let (loaded, _) = reload_tls_config(&tls_config, &Default::default())
+            let (loaded, _) = reload_tls_config(&tls_config, None)
                 .expect("first TLS config reloading should not fail")
                 .expect("first reloading should produce a config");
 
-            assert_eq!(loaded.ca_cert, CA_CERT_PEM);
-            assert_eq!(loaded.client_cert, CLIENT_CERT_PEM);
+            assert_eq!(loaded.ca, CA_CERT_PEM);
+            assert_eq!(loaded.client, CLIENT_CERT_PEM);
         }
 
         #[test]
@@ -688,12 +648,12 @@ mod tests {
                 CLIENT_CERT_PEM,
                 CLIENT_KEY_PEM,
             );
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let reloaded = reload_tls_config(&tls_config, &loaded)
+            let reloaded = reload_tls_config(&tls_config, Some(&loaded))
                 .expect("reloading already loaded TLS should not fail");
 
             assert!(reloaded.is_none());
@@ -709,12 +669,12 @@ mod tests {
                 CLIENT_KEY_PEM,
             );
             tls_config.key_file = temp_dir.path().join("nonexistent.pem");
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let reloaded = reload_tls_config(&tls_config, &loaded)
+            let reloaded = reload_tls_config(&tls_config, Some(&loaded))
                 .expect("reloading already loaded TLS should not fail");
 
             assert!(reloaded.is_none());
@@ -729,16 +689,16 @@ mod tests {
                 CLIENT_CERT_PEM,
                 CLIENT_KEY_PEM,
             );
-            let loaded = LoadedTls {
-                ca_cert: Vec::new(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: Vec::new(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let (loaded, _) = reload_tls_config(&tls_config, &loaded)
+            let (loaded, _) = reload_tls_config(&tls_config, Some(&loaded))
                 .expect("loading new CA should not fail")
                 .expect("loading new CA should produce a config");
 
-            assert_eq!(loaded.ca_cert, CA_CERT_PEM);
+            assert_eq!(loaded.ca, CA_CERT_PEM);
         }
 
         #[test]
@@ -750,16 +710,16 @@ mod tests {
                 OTHER_CLIENT_CERT_PEM,
                 OTHER_CLIENT_KEY_PEM,
             );
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let (loaded, _) = reload_tls_config(&tls_config, &loaded)
+            let (loaded, _) = reload_tls_config(&tls_config, Some(&loaded))
                 .expect("loading new certificate and key should not fail")
                 .expect("loading new cert and key should produce a config");
 
-            assert_eq!(loaded.client_cert, OTHER_CLIENT_CERT_PEM);
+            assert_eq!(loaded.client, OTHER_CLIENT_CERT_PEM);
         }
 
         #[test]
@@ -772,12 +732,12 @@ mod tests {
                 CLIENT_KEY_PEM,
             );
             tls_config.ca_file = temp_dir.path().join("nonexistent.pem");
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let res = reload_tls_config(&tls_config, &loaded);
+            let res = reload_tls_config(&tls_config, Some(&loaded));
 
             assert_matches!(res, Err(TlsConfigError::ReadCaCert(_)));
         }
@@ -792,12 +752,12 @@ mod tests {
                 CLIENT_KEY_PEM,
             );
             tls_config.cert_file = temp_dir.path().join("nonexistent.pem");
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let res = reload_tls_config(&tls_config, &loaded);
+            let res = reload_tls_config(&tls_config, Some(&loaded));
 
             assert_matches!(res, Err(TlsConfigError::ReadClientCert(_)));
         }
@@ -812,12 +772,12 @@ mod tests {
                 OTHER_CLIENT_KEY_PEM,
             );
             tls_config.key_file = temp_dir.path().join("nonexistent.pem");
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            let res = reload_tls_config(&tls_config, &loaded);
+            let res = reload_tls_config(&tls_config, Some(&loaded));
 
             assert_matches!(res, Err(TlsConfigError::ReadClientKey(_)));
         }
@@ -831,12 +791,12 @@ mod tests {
                 OTHER_CLIENT_CERT_PEM,
                 CLIENT_KEY_PEM,
             );
-            let loaded = LoadedTls {
-                ca_cert: CA_CERT_PEM.to_vec(),
-                client_cert: CLIENT_CERT_PEM.to_vec(),
+            let loaded = Certificates {
+                ca: CA_CERT_PEM.to_vec(),
+                client: CLIENT_CERT_PEM.to_vec(),
             };
 
-            reload_tls_config(&tls_config, &loaded)
+            reload_tls_config(&tls_config, Some(&loaded))
                 .expect_err("reloading with a build error should fail");
         }
     }
