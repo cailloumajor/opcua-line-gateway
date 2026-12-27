@@ -53,11 +53,11 @@ init = [
   "mkdir -p .clickhouse/integration",
   "cd .clickhouse/integration",
 ]
-ports.http = { auto = true, base = 28123 }
+ports.https = { auto = true, base = 28443 }
 ports.tcp = { auto = true, base = 29000 }
 run = '''
 exec clickhouse server --config-file="$CLICKHOUSE_CONFIG" -- \
-  --http_port="$CLICKHOUSE_INTEGRATION_HTTP_PORT" \
+  --https_port="$CLICKHOUSE_INTEGRATION_HTTPS_PORT" \
   --tcp_port="$CLICKHOUSE_INTEGRATION_TCP_PORT"
 '''
 ready_cmd = 'clickhouse client --host 127.0.0.1 --port "$CLICKHOUSE_INTEGRATION_TCP_PORT" --query "SELECT 1"'
@@ -109,7 +109,7 @@ ports=$(node -e '
   const { status, port } = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
   if (status !== "running" || !Array.isArray(port) || port.length !== 2 ||
       !port.every(value => Number.isInteger(value) && value > 0 && value <= 65535)) {
-    console.error("The ClickHouse integration daemon must be running with HTTP and TCP ports");
+    console.error("The ClickHouse integration daemon must be running with HTTPS and TCP ports");
     process.exit(1);
   }
   console.log(port.join(" "));
@@ -117,10 +117,10 @@ ports=$(node -e '
 $status
 EOF
 )
-read -r CLICKHOUSE_TEST_HTTP_PORT CLICKHOUSE_TEST_TCP_PORT <<EOF
+read -r CLICKHOUSE_TEST_HTTPS_PORT CLICKHOUSE_TEST_TCP_PORT <<EOF
 $ports
 EOF
-export CLICKHOUSE_TEST_HTTP_PORT CLICKHOUSE_TEST_TCP_PORT
+export CLICKHOUSE_TEST_HTTPS_PORT CLICKHOUSE_TEST_TCP_PORT
 exec cargo llvm-cov nextest --profile ci --run-ignored all --workspace --lcov --output-path lcov.info
 """
 

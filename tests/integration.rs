@@ -153,7 +153,7 @@ fn assert_general_part_sheet_loaded(
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn initial_request_refused() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op20()).await;
     let mailbox_in = server.mailbox("TraceabilityMailboxOP20In");
@@ -165,14 +165,7 @@ async fn initial_request_refused() {
 
     let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
-    let gateway = TestGateway::start(
-        temp_dir.path(),
-        time_provider,
-        db_config,
-        db_creds,
-        &[&server],
-    )
-    .await;
+    let gateway = TestGateway::start(temp_dir.path(), time_provider, db_config, &[&server]).await;
 
     assert_eq!(mailbox_out.read_response(), RESPONSE_INITIAL_REQUEST);
     assert_eq!(
@@ -204,7 +197,7 @@ async fn initial_request_refused() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn initial_request_reset() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
     let mailbox = server.mailbox("TraceabilityMailboxOP30ScrapOut");
@@ -213,14 +206,7 @@ async fn initial_request_reset() {
 
     let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
-    let gateway = TestGateway::start(
-        temp_dir.path(),
-        time_provider,
-        db_config,
-        db_creds,
-        &[&server],
-    )
-    .await;
+    let gateway = TestGateway::start(temp_dir.path(), time_provider, db_config, &[&server]).await;
 
     mailbox.wait_response(|code| code == 0).await;
 
@@ -232,7 +218,7 @@ async fn initial_request_reset() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn create_part_id() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op10()).await;
     let mailbox = server.mailbox("TraceabilityMailboxOP10");
@@ -240,14 +226,7 @@ async fn create_part_id() {
     let fake_time = "3044-11-12 00:00:00Z".parse::<Timestamp>().unwrap();
     let time_provider = TimeProvider::frozen(fake_time, TimeZone::UTC);
 
-    let gateway = TestGateway::start(
-        temp_dir.path(),
-        time_provider,
-        db_config,
-        db_creds,
-        &[&server],
-    )
-    .await;
+    let gateway = TestGateway::start(temp_dir.path(), time_provider, db_config, &[&server]).await;
 
     mailbox.write_general(general::RAW_PART_REF, "1-498GR13");
     mailbox.write_general(general::RAW_BATCH, "AA");
@@ -269,20 +248,13 @@ async fn create_part_id() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn heartbeat_changes() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
     let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
-    let gateway = TestGateway::start(
-        temp_dir.path(),
-        time_provider,
-        db_config,
-        db_creds,
-        &[&server],
-    )
-    .await;
+    let gateway = TestGateway::start(temp_dir.path(), time_provider, db_config, &[&server]).await;
 
     for _ in 0..2 {
         let initial = server.read_heartbeat();
@@ -305,20 +277,13 @@ async fn heartbeat_changes() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn request_handled_in_its_mailbox() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
     let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
-    let gateway = TestGateway::start(
-        temp_dir.path(),
-        time_provider,
-        db_config,
-        db_creds,
-        &[&server],
-    )
-    .await;
+    let gateway = TestGateway::start(temp_dir.path(), time_provider, db_config, &[&server]).await;
 
     for mailbox in server.mailboxes() {
         mailbox.write_general(general::RAW_PART_REF, "1-498GR13");
@@ -360,20 +325,13 @@ async fn request_handled_in_its_mailbox() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn simultaneous_requests_in_mailboxes() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
     let time_provider = TimeProvider::frozen(Timestamp::UNIX_EPOCH, TimeZone::UTC);
 
-    let gateway = TestGateway::start(
-        temp_dir.path(),
-        time_provider,
-        db_config,
-        db_creds,
-        &[&server],
-    )
-    .await;
+    let gateway = TestGateway::start(temp_dir.path(), time_provider, db_config, &[&server]).await;
 
     let mailboxes = server.mailboxes();
     for mailbox in &mailboxes {
@@ -414,7 +372,7 @@ async fn simultaneous_requests_in_mailboxes() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn general_part_sheet_roundtrip() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server_a = OpcUaTestServer::start(false, temp_dir.path(), machine_op10()).await;
     let server_b = OpcUaTestServer::start(true, temp_dir.path(), machine_op20()).await;
@@ -425,7 +383,6 @@ async fn general_part_sheet_roundtrip() {
         temp_dir.path(),
         time_provider,
         db_config,
-        db_creds,
         &[&server_a, &server_b],
     )
     .await;
@@ -472,7 +429,7 @@ async fn general_part_sheet_roundtrip() {
 #[ignore = "requires the database and to be ran by cargo-nextest"]
 async fn part_sheets_archived_from_their_mailbox() {
     let temp_dir = init();
-    let (db_config, db_creds) = init_database();
+    let db_config = init_database();
 
     let server = OpcUaTestServer::start(false, temp_dir.path(), machine_op30()).await;
 
@@ -482,7 +439,6 @@ async fn part_sheets_archived_from_their_mailbox() {
         temp_dir.path(),
         time_provider,
         db_config.clone(),
-        db_creds,
         &[&server],
     )
     .await;
