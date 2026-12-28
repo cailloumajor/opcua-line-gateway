@@ -144,43 +144,43 @@ url_api = "https://api.github.com/repos/taiki-e/cargo-llvm-cov/releases/assets/8
 provenance = "github-attestations"
 
 [[tools.arbitre]]
-version = "3.1.0"
+version = "3.2.0"
 backend = "packslip:github.com/jdx/arbitre"
 specifiers = ["latest"]
 
 [tools.arbitre."platforms.linux-arm64"]
-checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
+checksum = "sha256:3e2674a588bcec47047b0a722b144e0712b04f93f629ad6ee4b0234356c37894"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.linux-arm64-musl"]
-checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
+checksum = "sha256:3e2674a588bcec47047b0a722b144e0712b04f93f629ad6ee4b0234356c37894"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_linux_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.linux-x64"]
-checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
+checksum = "sha256:6773f6aa86ec80d1a613f2b5e27e93ba54100581e36499bdffa4df9325d055f3"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.linux-x64-musl"]
-checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
+checksum = "sha256:6773f6aa86ec80d1a613f2b5e27e93ba54100581e36499bdffa4df9325d055f3"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.macos-arm64"]
-checksum = "sha256:930459d98e3006c5d1db3758971975f080d2e49600415a48c856d95f023f52e4"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_arm64.tar.gz"
+checksum = "sha256:0350a73ab4ee32768699dcdf3d0d89c098061762304cc693d5ae707a78a295d8"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_darwin_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.macos-x64"]
-checksum = "sha256:577a2c74be1db0b5051e024729a4c13ed2502eeb9cd6c3e703c5f6d57ba8cfcc"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_amd64.tar.gz"
+checksum = "sha256:7ecc7a5ddd94ab933d98d04c0f44cbc09497742201720644562634e39223b437"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_darwin_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [tools.arbitre."platforms.windows-x64"]
-checksum = "sha256:90d7462c40342aff12c4205a388a400aa91ebeda896801b99ade879dbbd8f2fa"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_windows_amd64.zip"
+checksum = "sha256:1af8bad7262085d246185c14e350d49a0e4763281e0a087b59935dbac91a8653"
+url = "https://github.com/jdx/arbitre/releases/download/v3.2.0/arbitre_3.2.0_windows_amd64.zip"
 signer = "sigstore-oidc:https://github.com/jdx/arbitre/.github/workflows/release-v3.yaml"
 
 [[tools.betterleaks]]
@@ -277,37 +277,37 @@ backend = "cargo:cargo-deb"
 specifiers = ["latest"]
 
 [[tools.clickhouse]]
-version = "26.12.7.8-stable"
+version = "26.12.8.12-stable"
 backend = "vfox:jdx/vfox-clickhouse"
 specifiers = ["26.12"]
 
 [tools.clickhouse."platforms.linux-arm64"]
-checksum = "sha256:acd00e6d8332a4872ff5934a1c6faf0beff9c94f4ee46427331dd9e5d198c26f"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-common-static-26.12.7.8-amd64.tgz"
+checksum = "sha256:fe5c631a70554f9e346682d7dcce07f6ada985a9a441a0a7a24a0f67ceb9a715"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-common-static-26.12.8.12-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-arm64-musl"]
-checksum = "sha256:acd00e6d8332a4872ff5934a1c6faf0beff9c94f4ee46427331dd9e5d198c26f"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-common-static-26.12.7.8-amd64.tgz"
+checksum = "sha256:fe5c631a70554f9e346682d7dcce07f6ada985a9a441a0a7a24a0f67ceb9a715"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-common-static-26.12.8.12-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64"]
-checksum = "sha256:acd00e6d8332a4872ff5934a1c6faf0beff9c94f4ee46427331dd9e5d198c26f"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-common-static-26.12.7.8-amd64.tgz"
+checksum = "sha256:fe5c631a70554f9e346682d7dcce07f6ada985a9a441a0a7a24a0f67ceb9a715"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-common-static-26.12.8.12-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64-musl"]
-checksum = "sha256:acd00e6d8332a4872ff5934a1c6faf0beff9c94f4ee46427331dd9e5d198c26f"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-common-static-26.12.7.8-amd64.tgz"
+checksum = "sha256:fe5c631a70554f9e346682d7dcce07f6ada985a9a441a0a7a24a0f67ceb9a715"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-common-static-26.12.8.12-amd64.tgz"
 
 [tools.clickhouse."platforms.macos-arm64"]
-checksum = "sha256:0b4fafcd03d0e57a79b9181bc95cbc6c6b45c5e252f2b5870d9c19d229826ca9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-macos"
+checksum = "sha256:d7c6f77134569d0adfa5515da2a157e7595283471c7c3d0bfd6567bd3801f858"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.macos-x64"]
-checksum = "sha256:0b4fafcd03d0e57a79b9181bc95cbc6c6b45c5e252f2b5870d9c19d229826ca9"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-macos"
+checksum = "sha256:d7c6f77134569d0adfa5515da2a157e7595283471c7c3d0bfd6567bd3801f858"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.windows-x64"]
-checksum = "sha256:acd00e6d8332a4872ff5934a1c6faf0beff9c94f4ee46427331dd9e5d198c26f"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.7.8-stable/clickhouse-common-static-26.12.7.8-amd64.tgz"
+checksum = "sha256:fe5c631a70554f9e346682d7dcce07f6ada985a9a441a0a7a24a0f67ceb9a715"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.8.12-stable/clickhouse-common-static-26.12.8.12-amd64.tgz"
 
 [[tools.cocogitto]]
 version = "7.0.0"
@@ -795,7 +795,7 @@ specifiers = ["latest"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
-aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:4668794d463742e870107228fb3632e3e0221e9fdf2bc4768cca7553bfd1a7e5" }
+aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:f074596384a9c3336cda6a03b347a45b2a864738ae3fc008a3ca92f98de283bc" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
 
@@ -1039,50 +1039,50 @@ url_api = "https://api.github.com/repos/smallstep/cli/releases/assets/888260257"
 provenance = "cosign"
 
 [[tools.tombi]]
-version = "1.12.6"
+version = "1.12.8"
 backend = "aqua:tombi-toml/tombi"
 specifiers = ["latest"]
 
 [tools.tombi."platforms.linux-arm64"]
-checksum = "sha256:ed7922c2b435a6c45b31d8b10342134f8fcc02a0047f5cafd160d986f42c14ec"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643489"
+checksum = "sha256:0ff1a0ca40e0f8abfcec5f548af92d569210088338f786f90ab1930949d28b05"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418643"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-arm64-musl"]
-checksum = "sha256:ed7922c2b435a6c45b31d8b10342134f8fcc02a0047f5cafd160d986f42c14ec"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643489"
+checksum = "sha256:0ff1a0ca40e0f8abfcec5f548af92d569210088338f786f90ab1930949d28b05"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418643"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64"]
-checksum = "sha256:5448404fc0e09107037bd8ad5e2e25a5ffdccd0a4f1c1480b48d6b4d16bc3c9c"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937644357"
+checksum = "sha256:d44543644993567702348fb0014339e4c134f48b203abd419893bb3c34adb902"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418823"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.linux-x64-musl"]
-checksum = "sha256:5448404fc0e09107037bd8ad5e2e25a5ffdccd0a4f1c1480b48d6b4d16bc3c9c"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937644357"
+checksum = "sha256:d44543644993567702348fb0014339e4c134f48b203abd419893bb3c34adb902"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418823"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-arm64"]
-checksum = "sha256:9d4075fefe2357db5920e6b753f2a836ac6820c2eda135b246f0e956b66c9939"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643484"
+checksum = "sha256:757f955e427e08597b269a676654bea835d09e77f66a8937ebe98baaa2eea474"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418651"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.macos-x64"]
-checksum = "sha256:b2401d54ae2fd8e4894f8dfc70d48a8f9dcd0ca07a6b104b634608152eaa1220"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643488"
+checksum = "sha256:d0cbcf3910e91596e32556d60ff3744d207ea557479f270dbe309234b014fa5a"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418644"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.windows-x64"]
-checksum = "sha256:5da8117fdadc6ae0968a38daba3bb4aa26b10bee84285cbbb9f5ff85bf6d9703"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643591"
+checksum = "sha256:95546f28485e6db512fe51258b110c4d7a32ed8616a9e35ad328f4a515d2d54f"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418745"
 provenance = "github-attestations"
 
 [[tools.typos]]
