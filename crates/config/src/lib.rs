@@ -31,7 +31,7 @@ pub enum LineGatewayConfigError {
 }
 
 /// OPC-UA line gateway configuration.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LineGatewayConfig {
     /// Globally unique identifier for the application instance, as of OPC-UA.
@@ -42,17 +42,17 @@ pub struct LineGatewayConfig {
     pub traceability: TraceabilityCommonConfig,
     /// Connected machines configuration, mapped by machine identifier.
     /// At least one machine must be configured.
-    #[serde(deserialize_with = "deserialize_machines")]
+    #[serde(deserialize_with = "deserialize_non_empty_map")]
     #[schemars(extend("minProperties" = 1))]
     pub machines: BTreeMap<String, MachineConfig>,
 }
 
-/// Deserialize the machines map, ensuring that at least one machine is configured.
-fn deserialize_machines<'de, D>(
-    deserializer: D,
-) -> Result<BTreeMap<String, MachineConfig>, D::Error>
+/// Deserialize a non-empty map.
+fn deserialize_non_empty_map<'de, D, K, V>(deserializer: D) -> Result<BTreeMap<K, V>, D::Error>
 where
     D: Deserializer<'de>,
+    K: Deserialize<'de> + Ord,
+    V: Deserialize<'de>,
 {
     let machines = BTreeMap::deserialize(deserializer)?;
 
@@ -76,7 +76,7 @@ impl LineGatewayConfig {
 }
 
 /// Traceability configuration for all machines.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TraceabilityCommonConfig {
     /// Two character production line identifier for traceability.
@@ -94,7 +94,7 @@ pub struct TraceabilityCommonConfig {
 
 /// OPC-UA traceability information model, as implemented by all mailboxes of all
 /// machines.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TraceabilityCommonOpcUaConfig {
     /// OPC-UA namespace URL used for common part of traceability.
@@ -123,11 +123,11 @@ pub struct TraceabilityCommonOpcUaConfig {
 }
 
 /// ClickHouse database configuration for traceability.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TraceabilityDatabaseConfig {
     /// ClickHouse server URL (must use the `https` scheme).
-    #[serde(deserialize_with = "deserialize_db_url")]
+    #[serde(deserialize_with = "deserialize_https_url")]
     pub url: Url,
     /// Database username.
     pub user: String,
@@ -145,8 +145,8 @@ pub struct TraceabilityDatabaseConfig {
     pub tls: TlsConfig,
 }
 
-/// Deserialize the database URL, ensuring HTTPS scheme.
-fn deserialize_db_url<'de, D>(deserializer: D) -> Result<Url, D::Error>
+/// Deserialize a URL, ensuring HTTPS scheme.
+fn deserialize_https_url<'de, D>(deserializer: D) -> Result<Url, D::Error>
 where
     D: Deserializer<'de>,
 {
@@ -163,7 +163,7 @@ where
 }
 
 /// TLS-related configuration.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 pub struct TlsConfig {
     /// Path to the CA certificate file.
     pub ca_file: PathBuf,
@@ -174,7 +174,7 @@ pub struct TlsConfig {
 }
 
 /// Connected machine configuration.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct MachineConfig {
     /// OPC-UA server configuration for this machine.
@@ -184,7 +184,7 @@ pub struct MachineConfig {
 }
 
 /// Connected OPC-UA server configuration.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct OpcUaServerConfig {
     /// OPC-UA server URL.
@@ -203,7 +203,7 @@ pub struct OpcUaServerConfig {
 }
 
 /// Traceability related configuration for a machine.
-#[derive(Clone, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct TraceabilityMachineConfig {
     /// OPC-UA namespace URL used for operation part of traceability.
@@ -211,4 +211,56 @@ pub struct TraceabilityMachineConfig {
     pub namespace_url: String,
     /// OPC-UA node identifier of the machine object (root traceability object).
     pub machine_nid: u32,
+}
+
+#[cfg(test)]
+mod tests {
+    use std::iter;
+
+    use serde::de::value::{Error, MapDeserializer, StrDeserializer};
+
+    use super::*;
+
+    #[test]
+    fn empty_map() {
+        let deserializer = MapDeserializer::<_, Error>::new(iter::empty::<(&str, u32)>());
+
+        let err = deserialize_non_empty_map::<_, String, u32>(deserializer)
+            .expect_err("deserializing an empty machines map should fail");
+
+        assert_eq!(err.to_string(), "at least one machine must be configured");
+    }
+
+    #[test]
+    fn valid_map() {
+        let deserializer = MapDeserializer::<_, Error>::new([("foo", 42u32)].into_iter());
+
+        let map: BTreeMap<String, u32> =
+            deserialize_non_empty_map(deserializer).expect("non-empty map should be deserialized");
+
+        assert_eq!(map, BTreeMap::from([("foo".into(), 42)]));
+    }
+
+    #[test]
+    fn non_https_url() {
+        let deserializer = StrDeserializer::<Error>::new("http://example.com:1234");
+
+        let err = deserialize_https_url(deserializer)
+            .expect_err("deserializing a non-https URL should fail");
+
+        assert_eq!(
+            err.to_string(),
+            "unsupported scheme `http`, only `https` is allowed"
+        );
+    }
+
+    #[test]
+    fn https_url() {
+        let deserializer = StrDeserializer::<Error>::new("https://example.com:1234");
+
+        let url = deserialize_https_url(deserializer)
+            .expect("deserializing an https URL should not fail");
+
+        assert_eq!(url.as_str(), "https://example.com:1234/");
+    }
 }
