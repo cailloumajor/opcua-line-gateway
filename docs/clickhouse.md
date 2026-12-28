@@ -155,13 +155,19 @@ operation_part_sheet_table = "part_sheet_operation"
 
 ### Client certificate
 
-Issue a client certificate with a dedicated DNS subject alternative name
-(SAN), here `opcua-line-gateway`. Restrict issuance of that identity to the
-gateway. Adapt the SAN and source IP to the deployed instance.
+Issue a client certificate whose only subject alternative name (SAN) is a
+URI holding the gateway's
+[SPIFFE ID](https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/#spiffe-id),
+here `spiffe://corp.example/opcua-line-gateway`. It names the service rather
+than its host, and cannot be mistaken for a host name certificate issued by
+the same CA. Restrict issuance of that identity to the gateway. Adapt the
+SPIFFE ID and source IP to the deployed instance. In ClickHouse, the SAN
+value is the `URI:` type followed by the SPIFFE ID, exactly as in the
+certificate.
 
 ```sql
 CREATE USER line_gateway
-    IDENTIFIED WITH ssl_certificate SAN 'DNS:opcua-line-gateway'
+    IDENTIFIED WITH ssl_certificate SAN 'URI:spiffe://corp.example/opcua-line-gateway'
     HOST IP '10.0.0.10' DEFAULT DATABASE traceability;
 GRANT traceability_gateway TO line_gateway;
 ```
@@ -273,7 +279,7 @@ For the generated client certificate, run once in that client:
 
 ```sql
 CREATE USER line_gateway
-    IDENTIFIED WITH ssl_certificate SAN 'DNS:opcua-line-gateway'
+    IDENTIFIED WITH ssl_certificate SAN 'URI:spiffe://corp.example/opcua-line-gateway'
     HOST LOCAL DEFAULT DATABASE opcua_line_gateway_dev;
 GRANT traceability_gateway TO line_gateway;
 ```

@@ -18,7 +18,8 @@ options=(--ca "$pki/ca.crt" --ca-key "$ca_key" --not-after 8760h --force --no-pa
 
 step certificate create localhost "$dir/server.crt" "$dir/server.key" \
     --san localhost --san 127.0.0.1 "${options[@]}"
-step certificate create opcua-line-gateway "$dir/client.crt" "$dir/client.key" "${options[@]}"
+step certificate create opcua-line-gateway "$dir/client.crt" "$dir/client.key" \
+    --san spiffe://corp.example/opcua-line-gateway "${options[@]}"
 
 step certificate verify "$dir/server.crt" --roots "$pki/ca.crt"
 step certificate verify "$dir/client.crt" --roots "$pki/ca.crt"
