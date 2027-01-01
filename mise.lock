@@ -3,51 +3,51 @@
 lockfile_version = 3
 
 [[tools."aqua:nextest-rs/nextest/cargo-nextest"]]
-version = "0.9.154"
+version = "0.9.155"
 backend = "aqua:nextest-rs/nextest/cargo-nextest"
 specifiers = ["latest"]
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-arm64"]
-checksum = "sha256:991bd6d0abb41769429936b95e3ae3f925e61a6098cc205d73aca3b1bffabe80"
+checksum = "sha256:5465383920850ab756b0f60e7fabac597413be404d0dc06eb1019553d8f579e5"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882035440"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968464218"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-arm64-musl"]
-checksum = "sha256:991bd6d0abb41769429936b95e3ae3f925e61a6098cc205d73aca3b1bffabe80"
+checksum = "sha256:5465383920850ab756b0f60e7fabac597413be404d0dc06eb1019553d8f579e5"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882035440"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968464218"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-x64"]
-checksum = "sha256:4168dffaa1d41dd9490c7027e4f59fe654d0a139cebcc96bf418d42c7c4b0e31"
+checksum = "sha256:57a03a92e0777006803c182d1008645f63970ee1a6ccba205f06ae9971d3ded3"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882036753"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968468511"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.linux-x64-musl"]
-checksum = "sha256:20e8811cceb5e48aadaec635b5f8429933d358ab701891f2eebb31a8e1c080a1"
+checksum = "sha256:1fa5aff4abf87311a070010485aed1d71758181e6d520b9077558b0b2474ea64"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882035316"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968470475"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.macos-arm64"]
-checksum = "sha256:0418664e66de28e13d9e2cf8c3e0db947b2f59c6d5133c593538aef4e23f4ca8"
+checksum = "sha256:af610191a52cf5a939385b49f5bdb2eea2800235a19ec71ea2a0e4e34fe0fec2"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882059335"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968485188"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.macos-x64"]
-checksum = "sha256:0418664e66de28e13d9e2cf8c3e0db947b2f59c6d5133c593538aef4e23f4ca8"
+checksum = "sha256:af610191a52cf5a939385b49f5bdb2eea2800235a19ec71ea2a0e4e34fe0fec2"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882059335"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968485188"
 
 [tools."aqua:nextest-rs/nextest/cargo-nextest"."platforms.windows-x64"]
-checksum = "sha256:f87b8ed439cdcee1a9d623a9535babf964ab02854904c8a25380d8bded267b40"
+checksum = "sha256:b587e0589dc53fab9054eda963897cebc7f8a185732213a61c6e3cc0bd694328"
 checksum_source = "mise-versions"
-url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/882050556"
+url = "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/nextest-rs/nextest/releases/assets/968487638"
 
 [[tools."aqua:quarylabs/sqruff"]]
 version = "0.45.0"
@@ -277,37 +277,37 @@ backend = "cargo:cargo-deb"
 specifiers = ["latest"]
 
 [[tools.clickhouse]]
-version = "26.12.11.7-stable"
+version = "26.12.12.6-stable"
 backend = "vfox:jdx/vfox-clickhouse"
 specifiers = ["26.12"]
 
 [tools.clickhouse."platforms.linux-arm64"]
-checksum = "sha256:757bbd04fb05ac981c686fc9499df239fc8d7cd3a2052206e38609012b60d4e8"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-common-static-26.12.11.7-amd64.tgz"
+checksum = "sha256:12236fdbc2efc538f0bc51c1424cfb2db825b57dd0f4a9842a82e85005da3b63"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-common-static-26.12.12.6-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-arm64-musl"]
-checksum = "sha256:757bbd04fb05ac981c686fc9499df239fc8d7cd3a2052206e38609012b60d4e8"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-common-static-26.12.11.7-amd64.tgz"
+checksum = "sha256:12236fdbc2efc538f0bc51c1424cfb2db825b57dd0f4a9842a82e85005da3b63"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-common-static-26.12.12.6-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64"]
-checksum = "sha256:757bbd04fb05ac981c686fc9499df239fc8d7cd3a2052206e38609012b60d4e8"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-common-static-26.12.11.7-amd64.tgz"
+checksum = "sha256:12236fdbc2efc538f0bc51c1424cfb2db825b57dd0f4a9842a82e85005da3b63"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-common-static-26.12.12.6-amd64.tgz"
 
 [tools.clickhouse."platforms.linux-x64-musl"]
-checksum = "sha256:757bbd04fb05ac981c686fc9499df239fc8d7cd3a2052206e38609012b60d4e8"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-common-static-26.12.11.7-amd64.tgz"
+checksum = "sha256:12236fdbc2efc538f0bc51c1424cfb2db825b57dd0f4a9842a82e85005da3b63"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-common-static-26.12.12.6-amd64.tgz"
 
 [tools.clickhouse."platforms.macos-arm64"]
-checksum = "sha256:c605ffb2a3c22435adbcb7349c247e116ddf26e0b463896cbd91e1fc6f2ecd84"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-macos"
+checksum = "sha256:f51eb4ada4052197027c60abad1c7df5c46c210a6c292ba1ec2ff39f80c084a8"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.macos-x64"]
-checksum = "sha256:c605ffb2a3c22435adbcb7349c247e116ddf26e0b463896cbd91e1fc6f2ecd84"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-macos"
+checksum = "sha256:f51eb4ada4052197027c60abad1c7df5c46c210a6c292ba1ec2ff39f80c084a8"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-macos"
 
 [tools.clickhouse."platforms.windows-x64"]
-checksum = "sha256:757bbd04fb05ac981c686fc9499df239fc8d7cd3a2052206e38609012b60d4e8"
-url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.11.7-stable/clickhouse-common-static-26.12.11.7-amd64.tgz"
+checksum = "sha256:12236fdbc2efc538f0bc51c1424cfb2db825b57dd0f4a9842a82e85005da3b63"
+url = "https://github.com/ClickHouse/ClickHouse/releases/download/v26.12.12.6-stable/clickhouse-common-static-26.12.12.6-amd64.tgz"
 
 [[tools.cocogitto]]
 version = "7.0.0"
@@ -619,50 +619,50 @@ url = "https://github.com/golang-migrate/migrate/releases/download/v4.20.1/migra
 url_api = "https://api.github.com/repos/golang-migrate/migrate/releases/assets/552121030"
 
 [[tools.hadolint]]
-version = "2.19.0"
+version = "2.20.0"
 backend = "aqua:hadolint/hadolint"
 specifiers = ["latest"]
 
 [tools.hadolint."platforms.linux-arm64"]
-checksum = "sha256:368ae353a7d9f473ec00c641b0d4940de3ee81f51396b8b6aec1e13201b7d89d"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461197"
+checksum = "sha256:9c0791d5c7321fcfdf12ff0371bbda9ae21af41e64abd2b9fda2a2cc43b421f6"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185187"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-arm64-musl"]
-checksum = "sha256:368ae353a7d9f473ec00c641b0d4940de3ee81f51396b8b6aec1e13201b7d89d"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461197"
+checksum = "sha256:9c0791d5c7321fcfdf12ff0371bbda9ae21af41e64abd2b9fda2a2cc43b421f6"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185187"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64"]
-checksum = "sha256:be87c92c3ffa61ebaaa241784b133250fdc024f3c15c3b86a02137d967af599c"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461193"
+checksum = "sha256:dd80566ef40c34262073b2a01cef83e1d7c7aabafcc389723cc8e2d8a1688c3a"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185188"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64-musl"]
-checksum = "sha256:be87c92c3ffa61ebaaa241784b133250fdc024f3c15c3b86a02137d967af599c"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461193"
+checksum = "sha256:dd80566ef40c34262073b2a01cef83e1d7c7aabafcc389723cc8e2d8a1688c3a"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185188"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-arm64"]
-checksum = "sha256:ff2d6447076b5105bf1f322513c4a8ba6becc77d260b0ec401b5d5e9b9d04209"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-macos-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461185"
+checksum = "sha256:161c7c6509f0e8bced9666ad24ce5974a82a70c2a3ccebe4f391d0a6daffa1ed"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-macos-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185195"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-x64"]
-checksum = "sha256:4a1a5e637075bb55fd237d8e8efe2c972df3c9a40b8ac2f9a67be35b9af7cb06"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-macos-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461200"
+checksum = "sha256:fc0dc8f97ecbc04fae99eee7f73139b0b5f1a1534c98f22f2048afda62633e9b"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-macos-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185194"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.windows-x64"]
-checksum = "sha256:38473ffdb2a6b6407398b7855707607ab0ca80be3de9c2a057878c7c4a6c572e"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.19.0/hadolint-windows-x86_64.exe"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/966461199"
+checksum = "sha256:53abab1340c7613921c3a12d9fa1ef348c28e200e7986ac5e27cf370cef4c4bb"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.20.0/hadolint-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/975185192"
 provenance = "github-attestations"
 
 [[tools.hk]]
