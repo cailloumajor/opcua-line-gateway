@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.0.0](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.2...v2.0.0) (2027-01-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **clickhouse:** require mutual TLS for database connections
+
+### Features
+
+* **clickhouse:** require mutual TLS for database connections ([2c88a5a](https://github.com/cailloumajor/opcua-line-gateway/commit/2c88a5aaec568e2a600179aa769af6be489f83f4))
+* **traceability:** version the ClickHouse schema and check migrations on startup ([6499b91](https://github.com/cailloumajor/opcua-line-gateway/commit/6499b919d3b2ca24564435ce1c12b8d2e3683906))
+
+
+### Bug Fixes
+
+* **config:** require at least one machine during deserialization and in the schema ([051227c](https://github.com/cailloumajor/opcua-line-gateway/commit/051227c15b92d0089ea60b03c627f793bf56d56b))
+* **deps:** remove useless tick dependency ([35cbbec](https://github.com/cailloumajor/opcua-line-gateway/commit/35cbbec5b0d3c7fbac3225a8d95a02a6cb3cd7e4))
+* **deps:** update dependency rust to v1.101.0 ([5accf56](https://github.com/cailloumajor/opcua-line-gateway/commit/5accf56b27a42448e68a2eba9cd9a97bc078ee28))
+* **deps:** update rust crate async-opcua to 0.20.0 ([de56151](https://github.com/cailloumajor/opcua-line-gateway/commit/de56151929fe041674da97563084ff01d6f1ddd6))
+* **deps:** update rust crate tick to 0.11.0 ([a020254](https://github.com/cailloumajor/opcua-line-gateway/commit/a020254f1c11bfdaae12481287198024667c37f3))
+
 ## [1.2.2](https://github.com/cailloumajor/opcua-line-gateway/compare/v1.2.1...v1.2.2) (2026-12-13)
 
 
